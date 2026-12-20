@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="lubb-7">
+<html lang="ar" dir="rtl" data-build="lubb-7.1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -508,7 +508,11 @@ body{min-height:100svh}
 .picks,.invitation{grid-column:1;grid-row:2/5}
 .picks h2,.invitation h2{font-size:24px}
 .entry-controls{grid-area:4/2;display:grid;gap:13px}
-.entry-controls .mp-send:empty{display:none}
+.entry-controls .mp-send:empty,.room-error:empty{display:none}
+.room-error{background:var(--bg-2);color:var(--red);font-size:14px;line-height:1.85;font-weight:700;border-inline-start:3px solid currentColor;border-radius:7px;padding:8px 12px;overflow-wrap:anywhere}
+.entry-controls input[aria-invalid=true]{border-color:var(--red)}
+.entry-controls input.mp-code{width:100%;min-width:0}
+.entry-controls label small{display:block;font-weight:500;line-height:1.85}
 .mp-warn{background:var(--bg-2);color:var(--gold);font-size:14px;line-height:1.85;border-radius:12px;padding:12px 14px;justify-content:space-between}
 .mp-mode{justify-content:center;gap:6px}
 .mp-mode .btn{flex:auto;padding-inline:12px}
@@ -3081,11 +3085,13 @@ function render(ctx,root){
  coverPrivate=()=>hideRole();
  const params=new URLSearchParams(location.hash.split('?')[1]||'');
  const last=saved(ROOM),invited=normalize(params.get('room'));
+ const forceNew=params.get('new')==='1'&&!invited;
  const app=box('mp');mount(root,app);
- let config=valid(BAKED)?BAKED:saved(CFG,true),local=invited?params.get('local')==='1':last.code?!!last.local:!valid(config);
+ const config=BAKED;
+ let local=invited?params.get('local')==='1':!!(!forceNew&&last.code&&last.local&&last.project==='practice');
  let name=invited?'':cleanName(last.name||ctx.state.settings.playerName,'',20),game='xo',code=invited,joining=!!invited;
  let s=null,closed=false,busy=false,timer,refreshAfter=false,loading=false,failed=0,connected=false,restoreCode='';
- let draft=[],flag=false,card='',secretTimer,draftText='',pendingVote=null,queuedAt=0,editConfig=false;
+ let draft=[],flag=false,card='',secretTimer,draftText='',pendingVote=null,queuedAt=0;
  let chosenTicket='',createFingerprint='',lastRender='';
 
  const seats=()=>s?.people||[];
@@ -3093,7 +3099,26 @@ function render(ctx,root){
  const shareURL=()=>location.href.split('#')[0].split('?')[0]+'#/online?room='+s.code+(local?'&local=1':'');
  const routeHome=()=>{try{history.replaceState(null,'','#/online')}catch{}};
  function sound(kind){if(!document.hidden)ctx.sound(kind)}
- function warn(e){ctx.toast('مجلس الأصدقاء',failures[e]||failures[local?'local':'network'],'bad')}
+ function clearFeedback(){
+  const msg=app.querySelector('#room-error');if(msg)msg.textContent='';
+  for(const i of app.querySelectorAll('[aria-invalid]')) i.removeAttribute('aria-invalid');
+ }
+ function warn(e){
+  let message=failures[e]||failures[local?'local':'network'];
+  const msg=app.querySelector('#room-error');
+  if(!s&&msg&&['code','name','text','gone','full','started','limit','network','server','config','local','invalid','busy'].includes(e)){
+    if(e==='gone')message=local?'الكود مش موجود في المتصفح ده. لو صاحبك على جهاز تاني اختار «عبر الإنترنت».':'الغرفة مش موجودة أو انتهت. اطلب كودًا جديدًا من «عبر الإنترنت». كود التجربة المحلية يعمل على جهاز واحد فقط.';
+    if(e==='code'&&code.startsWith('LUBB2')&&code.length>8)message='ده كود تحدّي المنجم. افتح «تنافس» والصقه في خانة التحدّي.';
+    if(e==='code'&&code.startsWith('XO1'))message='ده كود حركات. افتح إكس أو واختر «استعراض كود».';
+    if(e==='config')message='تعذّر الاتصال بخدمة الغرف. حدّث اللعبة وجرّب تاني.';
+    if(e==='network')message='تعذّر الوصول للغرفة. راجع اتصالك بالإنترنت وحاول تاني.';
+    msg.textContent=message;
+    const target=['text','name'].includes(e)?'player':['code','gone'].includes(e)?'code':'';
+    if(target){const i=app.querySelector('[name='+target+']');if(i){i.setAttribute('aria-invalid','true');i.focus();i.select()}}
+    return;
+  }
+  ctx.toast('مجلس الأصدقاء',message,'bad')
+ }
  function status(){
    const b=app.querySelector('.mp-status');
    if(b){
@@ -3101,6 +3126,8 @@ function render(ctx,root){
      b.dataset.pending=String(!!failed||busy);
    }
    app.setAttribute('aria-busy',String(busy));
+   for(const el of app.querySelectorAll('.entry-controls input'))el.readOnly=busy;
+   const submit=app.querySelector('.entry-controls .primary');if(submit)submit.disabled=busy||(!local&&!valid(config));
  }
  function remember(){
    if(!client.save()&&!lastRender)ctx.toast('حفظ الجلسة غير متاح','سيغلق مقعدك عند إغلاق الصفحة.');
@@ -3114,7 +3141,7 @@ function render(ctx,root){
  function clearTurn(){hideRole(false);draft=[];flag=false;draftText='';pendingVote=null}
  function stop(){clearTimeout(timer);client.disconnect();connected=false}
  function reset(){
-   stop();clearTurn();s=null;failed=0;code='';joining=false;lastRender='';restoreCode='';chosenTicket='';client.release();routeHome();draw();
+   stop();clearTurn();s=null;local=false;failed=0;code='';joining=false;lastRender='';restoreCode='';chosenTicket='';client.release();routeHome();draw();
  }
  function schedule(ms){
    clearTimeout(timer);
@@ -3181,6 +3208,7 @@ function render(ctx,root){
    if(failed&&s){warn('network');poll();return}
    const req={action,code:s?.code||code,...extra};
    const opening=privacyVersion;busy=true;clearTimeout(timer);status();
+   clearFeedback();
    const progress=app.querySelector('.mp-send');
    if(progress)progress.textContent='جارٍ الاتصال…';
    try{
@@ -3215,41 +3243,50 @@ function render(ctx,root){
      send('join',{code,name});
    }
  }
- function configUI(){
-   const url=h('input',{type:'url',dir:'ltr',value:config.url||'',placeholder:'https://….supabase.co',spellcheck:'false',autocomplete:'off'});
-   const key=h('input',{type:'text',dir:'ltr',value:config.key||'',placeholder:'sb_publishable_…',spellcheck:'false',autocomplete:'off'});
-   return panel(head('إعداد مشروع لُبّ'),tag('لصاحب اللعبة فقط. شغّل ملف إعداد القاعدة وانشر دالة lubb-play في مشروع مستقل أولًا. استخدم مفتاح النشر العام فقط.'),
-    h('label',{},'رابط المشروع',url),h('label',{},'مفتاح النشر العام',key),
-    act(btn('حفظ الإعدادات',()=>{
-     const next={url:url.value.trim().replace(/\/+$/,''),key:key.value.trim()};
-     if(!valid(next)){key.value='';return warn('config')}
-     config=next;const written=safeSet(CFG,JSON.stringify(config),true);local=false;editConfig=false;draw();
-     ctx.toast('إعدادات الاتصال',written?'تم الحفظ في هذا المتصفح. أنشئ غرفة لاختبار الاتصال.':'الإعدادات متاحة لهذه الصفحة فقط.');
-    },'primary'),btn('رجوع',()=>{editConfig=false;draw()})));
- }
  function entry(){
    const title=box('mp-top',emblem(),head('مجلس الأصدقاء'));
-   if(editConfig)return stack(title,configUI());
-   const switchTo=x=>{if(busy)return;local=x;chosenTicket='';draw()};
+   const switchTo=x=>{if(busy||x===local)return;local=x;chosenTicket='';code='';routeHome();draw()};
    const choose=box('mp-mode network',...[[false,'عبر الإنترنت'],[true,'تجربة محلية']].map(([x,label])=>btn(label,()=>switchTo(x),'',{'aria-pressed':String(local===x)})));
-   const nick=h('input',{type:'text',name:'player',autocomplete:'nickname',value:name,placeholder:'اسمك في الجولة',maxlength:20,dir:'auto',oninput:e=>{name=e.target.value},onkeydown:e=>{if(e.key==='Enter')enter(!joining)}});
-   const entryCode=h('input',{name:'code',class:'mp-code',dir:'ltr',autocomplete:'off',placeholder:'XXXXXXXX',value:code,maxlength:48,spellcheck:'false',oninput:e=>{code=normalize(e.target.value);e.target.value=code},onkeydown:e=>{if(e.key==='Enter')enter(false)}});
+   const nick=h('input',{type:'text',name:'player',autocomplete:'nickname',value:name,placeholder:'اسمك في الجولة',maxlength:20,dir:'auto','aria-describedby':'room-error',oninput:e=>{name=e.target.value;clearFeedback()},onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing)enter(!joining)}});
+   function readRoom(e){
+     clearFeedback();
+     const input=e.target;
+     const v=input.value.replace(/\p{Cf}/gu,'').trim();
+     // Treat a pasted invite as data only. Never follow the URL or accept a
+     // project, key or seat from the link.
+     const link=v.match(/^(?:(?:https?:\/\/|file:\/\/)[^\s#]+)?#\/online\?([^#\s]+)$/i);
+     let raw=v;
+     if(link){
+       const args=new URLSearchParams(link[1]);
+       raw=args.getAll('room').length===1?args.get('room'):'';
+       const practice=args.get('local')==='1';
+       if(practice!==local){
+         if(practice){input.value='';code='';app.querySelector('#room-error').textContent='دي تجربة على جهاز واحد. اطلب من صاحبك دعوة من «عبر الإنترنت».';return}
+         local=false;code=normalize(raw).slice(0,64);routeHome();draw();app.querySelector('[name=code]')?.focus();return;
+       }
+     }
+     const cursor=input.selectionStart;
+     const prefix=typeof cursor==='number'?normalize(input.value.slice(0,cursor)).length:null;
+     code=normalize(raw).slice(0,64);
+     if(input.value!==code){input.value=code;if(!link&&prefix!=null)input.setSelectionRange(prefix,prefix)}
+   }
+   const entryCode=h('input',{type:'text',name:'code',class:'mp-code',dir:'ltr',autocapitalize:'characters',autocorrect:'off',autocomplete:'off',placeholder:'XXXXXXXX',value:code,maxlength:1024,spellcheck:'false','aria-describedby':'room-help room-error',oninput:readRoom,onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing)enter(false)}});
    const canPlay=local||valid(config);
    const mode=box('mp-mode entrymode',...[[false,'إنشاء غرفة'],[true,'انضم بكود']].map(([id,label])=>btn(label,()=>{
-     if(busy)return;joining=id;if(!joining){code='';routeHome()}draw();
+     if(busy||joining===id)return;joining=id;if(!joining){code='';routeHome()}draw();
    },'',{'aria-pressed':String(joining===id)})));
    const picks=box('picks',head('اختَر لعبة'),box('mp-tiles',...Object.entries(suites).map(([id,[name,limit]])=>
      h('button',{type:'button',class:'mp-pick','aria-pressed':String(game===id),'data-key':id,onclick:()=>{if(!busy){game=id;draw()}}},
        gameArt(id),box('',h('b',{},name),h('small',{},limit))))),
      box('mp-note',h('strong',{},suites[game][0]+' · '+suites[game][1]),tag(suites[game][2])));
-   const info=local?tag('تجربة محلية بين تبويبات هذا المتصفح فقط. بعد الإنشاء، افتح مقعدًا جديدًا.','mp-warn'):
+   const info=local?tag('الكود المحلي يشتغل في تبويبات المتصفح ده بس. لو صاحبك على جهاز تاني، اختار «عبر الإنترنت».','mp-warn'):
      !canPlay?tag('لم يُربط خادم لُبّ بعد. يلزم عنوان المشروع ومفتاح النشر وتشغيل خدمة الغرف. التجربة المحلية متاحة الآن.','mp-warn'):
-     tag('شارك الكود مع أصحابك فقط. يظهر اسمك للمشاركين.');
+     tag(joining?'اكتب اسمك والصق الكود أو رابط الدعوة.':'لأصحابك على أي جهاز. اختار اللعبة واكتب اسمك، وبعد الإنشاء شارك الكود أو رابط الدعوة.');
    const controls=box('entry-controls',h('label',{},'اسم مستعار',nick),
-    joining?h('label',{},'كود الغرفة',entryCode):null,
+    joining?h('label',{},'كود الغرفة',entryCode,h('small',{id:'room-help',class:'mp-sub'},'٨ حروف وأرقام. تقدر تلصق الرابط كاملًا.')):null,
+    h('div',{class:'room-error',id:'room-error',role:'alert','aria-atomic':'true'}),
     btn(joining?'انضم للغرفة':'أنشئ غرفة '+suites[game][0],()=>enter(!joining),'primary',{disabled:!canPlay}),
     h('div',{class:'mp-send mp-sub',role:'status'}),
-    !local&&!valid(BAKED)?btn(valid(config)?'إعدادات الاتصال':'إعداد خادم لُبّ',()=>{if(!busy){editConfig=true;draw()}},'ghost'):null,
     tag('نتائج المجلس منفصلة عن نقاط اللعب الفردي.'));
    return box('mp-surface entry-layout'+(joining?' joining':''),title,mode,choose,info,
     joining?box('invitation',councilArt(),head(invited?'دعوة إلى المجلس':'ادخل بكود الغرفة'),tag('بعد الانضمام هتشوف اللعبة واللاعبين قبل الاستعداد.')):picks,controls);
@@ -3272,15 +3309,16 @@ function render(ctx,root){
    return {draw:'تعادل اللاعبان',boom:'انتهت الجولة على لغم',clear:'نجحتم في فتح كل الخانات الآمنة!',out:'انتهت محاولات الجميع',escaped:r.tie?'تعادلت الأصوات وهرب الجاسوس':'الجاسوس قدر يهرب'}[r.type];
  }
  async function copy(t){
-   try{await navigator.clipboard.writeText(t);ctx.toast('تم النسخ','شارك الدعوة مع أصحابك.','good')}
+   try{await navigator.clipboard.writeText(t);ctx.toast('تم النسخ',local?'استخدم الكود في تبويب تاني في نفس المتصفح.':'شارك الدعوة مع أصحابك.','good')}
    catch{ctx.modal('انسخ الدعوة',h('input',{dir:'ltr',value:t,readonly:true,onfocus:e=>e.target.select()}))}
  }
  function invite(){
    const launch=()=>{window.open(shareURL(),'_blank','noopener,noreferrer')};
-   return stack(box('ticket',tag('كود الدعوة','mp-tag'),codeTag(s.code)),
-    act(btn('انسخ الكود',()=>copy(s.code)),local?btn('افتح مقعدًا جديدًا',launch,'primary'):
+   return stack(box('ticket',tag(local?'كود محلي · على الجهاز ده فقط':'كود الدعوة · عبر الإنترنت','mp-tag'),codeTag(s.code)),
+    act(btn(local?'انسخ الكود المحلي':'انسخ الكود',()=>copy(s.code)),local?btn('افتح مقعدًا جديدًا',launch,'primary'):
      location.protocol==='https:'?btn('انسخ رابط الدعوة',()=>copy(shareURL()),'primary'):null),
-    tag(local?'كل لاعب يفتح تبويبًا جديدًا في نفس المتصفح ويكتب اسمًا مختلفًا.':'شارك الكود مع أصحابك. كل لاعب يفتح نفس نسخة اللعبة ويختار الانضمام.'));
+    tag(local?'الكود ده خاص بالتجربة في نفس المتصفح.':'صاحبك يفتح رابط الدعوة ويكتب اسمه، أو يختار «انضم بكود» ويدخل الكود.'),
+    local?btn('ابدأ غرفة عبر الإنترنت',()=>confirm(ctx,'اخرج من التجربة المحلية؟','هتغادر المقعد المحلي وتقدر تنشئ غرفة جديدة لأصحابك على الإنترنت.',()=>send('leave'),'غادر التجربة'),'ghost'):null);
  }
  function lobby(){
    const min=LIMITS[s.game][0],p=s.people[s.me],need=Math.max(0,min-s.people.length);
@@ -3436,7 +3474,7 @@ function render(ctx,root){
  document.addEventListener('visibilitychange',visibility);window.addEventListener('blur',blur);
  window.addEventListener('online',wake);window.addEventListener('pagehide',blur);
  teardownFn=()=>{closed=true;client.dispose();coverPrivate=null;stop();hideRole(false);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('blur',blur);window.removeEventListener('online',wake);window.removeEventListener('pagehide',blur)};
- if((!invited||invited===last.code)&&codeOK(last.code)&&last.project===(local?'practice':config.url)){
+ if(!forceNew&&(!invited||invited===last.code)&&codeOK(last.code)&&last.project===(local?'practice':config.url)){
    restoreCode=last.code;draw();poll();
  }else draw();
 }
@@ -7155,7 +7193,7 @@ exports.createSeat=createSeat;
 
 __def("src/rooms/transport.js", function (exports, __require) {
 const {apply,createRoom,view,makeCode,LIMITS,RuleError}=__require('src/rooms/rules.js');
-const BAKED={};
+const BAKED=Object.freeze({"url":"https://iwzdxheiodfegonhfmkr.supabase.co","key":"sb_publishable_MgtpdTIr5Nzi9-P2-bftng_IWGx8GA1"});
 const CFG='lubb:rooms:config:1', SESSION='lubb:rooms:seat:1', ROOM='lubb:rooms:active:1';
 const suites={
  xo:['إكس أو','لاعبان','ثلاث علامات على خط واحد. يبدأ صاحب علامة X ثم يتبادل اللاعبان البداية في كل جولة.','#8cbefa'],
@@ -7172,7 +7210,9 @@ const safeGet=(k,local=false)=>{try{return (local?localStorage:sessionStorage).g
 const safeSet=(k,x,local=false)=>{try{const s=local?localStorage:sessionStorage;if(x)s.setItem(k,x);else s.removeItem(k);return true}catch{return false}};
 function saved(k,local=false){try{return JSON.parse(safeGet(k,local))||{}}catch{return {}}}
 const valid=c=>typeof c?.url==='string'&&/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(c.url)&&typeof c.key==='string'&&/^sb_publishable_[\w-]{10,300}$/.test(c.key);
-const normalize=v=>String(v||'').toUpperCase().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/[\s-]+/g,'');
+// A copied room ID can contain spacing, direction marks and Arabic digits.
+const normalize=v=>String(v||'').normalize('NFKC').replace(/[\p{Cf}\p{Pd}\s\u2212]/gu,'')
+ .replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/[a-z]/g,c=>c.toUpperCase());
 const codeOK=c=>/^[A-HJ-NP-Z2-9]{8}$/.test(c);
 const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');
 const cachedSeats = new Map();
@@ -7301,7 +7341,7 @@ function listen(config,channel,wake,state) {
  return ()=>{closed=true;clearInterval(heart);clearTimeout(retry);ws?.close(1000,'leave')};
 }
 async function checkSeat(signal){
- const last=saved(ROOM),config=valid(BAKED)?BAKED:saved(CFG,true);
+ const last=saved(ROOM),config=BAKED;
  if(!codeOK(last.code)||last.project!==(last.local?'practice':config.url)||(!last.local&&!valid(config)))return null;
  const token=safeGet(SESSION+':'+last.project)||cachedSeats.get(SESSION+':'+last.project);
  if(!token||signal.aborted)return null;
