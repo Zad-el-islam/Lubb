@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="lubb-8.2">
+<html lang="ar" dir="rtl" data-build="lubb-9.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1186,6 +1186,156 @@ body.in-book{overflow:hidden}
 .q-set .opt:disabled{opacity:1}.q-set .opt:disabled:not(.correct,.wrong){color:var(--ink-3)}
 .q-set .opt.correct{background:#08645a;color:white}
 @media(max-width:580px){.q-set .opts{grid-template-columns:1fr;gap:6px}.library .q-bar h2{font-size:26px}}
+/* Atlas · chart room */
+.r-curl{position:absolute;pointer-events:none;z-index:1;direction:ltr}
+.r-msg{z-index:2}.r-sheet[aria-busy=true]{cursor:progress;pointer-events:none}
+.library .d-switch{grid-template-columns:repeat(3,minmax(0,1fr))}
+.library aside .index.library-index{display:grid;grid-template-columns:1fr;gap:9px}
+.library .library-index .btn:nth-child(n){grid-column:auto}
+.library aside h2{margin-bottom:13px}
+@media(max-width:870px){.library aside .index.library-index{grid-template-columns:1fr 1fr}.library aside h2{margin-bottom:6px}}
+@media(max-width:360px){.library .d-switch .d-period{flex-direction:column;gap:3px}.library .d-switch{gap:4px}}
+.court .gate-battle{background:linear-gradient(150deg,#275b54,#073b3f);color:#fff1c2;border-color:#eabb73}
+.court .gate-battle .at-emblem{width:58px;flex:none}
+.court .gate-night{left:42%;top:18.7%;min-width:0;gap:6px}
+.court .gate-battle{left:58%}
+.court .gate-knowledge{left:81%}.court .gate-compete{left:19%}
+.court .gate-night strong{font-size:clamp(16px,1.39vw,23px)}
+@media(min-width:1660px){.court .gate-night{left:43%}.court .gate-battle{left:57%}}
+@media(max-width:1250px){.court .gate-night{left:40%}.court .gate-battle{left:60%}.court .gate-knowledge{left:83%}.court .gate-compete{left:17%}}
+@media(max-width:1000px){.court .gate-night{left:39%;padding-inline:5px}.court .gate-battle{left:61%}.court .gate-night .ico{display:none}.court .gate-knowledge{left:86%}.court .gate-compete{left:14%}}
+@media(max-width:720px),(max-aspect-ratio:9/10) and (max-width:1000px){
+ .court{min-height:542px}.court .gate-night{top:11%;left:26%;width:min(45%,200px);padding:3px 5px;gap:5px;min-height:50px}
+ .court .gate-battle{left:74%}.court .gate-battle .at-emblem,.court .gate-night .hbadge{width:44px}
+ .court .gate-night strong{font-size:clamp(14px,4.5vw,18px)}
+ .court .gate-knowledge,.court .gate-compete{display:none}
+}
+@media(min-width:610px) and (max-width:1000px) and (max-aspect-ratio:9/10){
+ .court .gate-night{left:37%;width:24%;top:11%}.court .gate-battle{left:63%}
+ .court .gate-knowledge,.court .gate-compete{display:flex;font-size:14px;padding:4px 7px;top:11%;width:22%;gap:5px}.court .portal svg{display:none}
+ .court .gate-knowledge{left:87%}.court .gate-compete{left:13%}
+}
+@media(max-width:370px){.court .gate-battle .at-emblem,.court .gate-night .hbadge{width:36px}}
+.at-page,.at-stage{display:grid;gap:18px}
+.at-title-area,.at-study,.at-stage{background:var(--bg-1);box-shadow:0 4px 0 var(--bg-3),0 12px 28px var(--shadow);border:1px solid var(--line);border-radius:24px}
+.at-title-area{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;overflow:hidden;padding:12px;gap:12px}
+.at-kicker{font-size:14px;font-weight:800;color:var(--green)}
+.at-intro{padding:12px clamp(8px,2vw,30px);text-align:center}
+.at-intro h1{font:700 clamp(42px,4.6vw,68px)/1.5 var(--amiri);color:var(--ink);margin:0}
+.at-intro p,.at-study p,.at-lobby p,.at-quiz p{font-size:15px;color:var(--ink-3);line-height:1.7;margin:0 auto}
+.at-intro p{max-width:360px}
+.at-actions,.at-topics,.at-study-top,.at-topline,.at-command,.at-score,.at-player,.at-campname,.at-legend,.at-chat form{display:flex;align-items:center;gap:9px}
+.at-actions{justify-content:center;flex-wrap:wrap;margin:14px auto 4px}
+.at-actions .btn{flex:1;min-width:114px;white-space:nowrap;padding-inline:10px}
+.at-intro .at-actions .primary{flex:1.45}
+.at-formats,.at-camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.at-modes{margin-top:18px}
+.at-formats .btn.at-mode{display:grid;gap:1px;min-height:65px;justify-items:center;font-size:16px;text-align:center;padding:6px;line-height:1.6;white-space:normal;border-radius:13px}
+.at-mode small,.at-score small,.at-last small{display:block;font-size:13px;font-weight:650;line-height:1.65}
+.at-mode[aria-pressed=true].btn,.at-topics .btn[aria-pressed=true],.at-opts .btn[aria-pressed=true]{background:#105951;color:#fff4d4;border-color:#d7ad64;box-shadow:inset 0 0 0 2px #19625b}
+.at-mode[aria-pressed=true] strong:before{content:'✓ ';color:#ffdb8d}
+.at-study{padding:18px clamp(12px,2vw,27px)}
+.at-study-top,.at-topline,.at-player,.at-campname{justify-content:space-between;flex-wrap:wrap}
+.at-study h2,.at-quiz h3,.at-confirm strong{font:700 27px/1.55 var(--amiri);margin:0}
+.at-topics{flex-wrap:wrap}.at-topics .btn{flex:auto;min-height:44px}
+.at-lesson:not(:empty){padding-top:18px;margin-top:15px;border-top:1px solid var(--line)}
+.at-ocean{position:relative;width:100%;margin:auto;aspect-ratio:556/502;direction:ltr;isolation:isolate;container-type:inline-size;background:#144953;border:3px solid #af783e;border-radius:19px;box-shadow:0 0 0 1px #573420;overflow:hidden}
+.at-ocean:after{content:'';position:absolute;inset:5px;pointer-events:none;border:1px solid #e7c58988;border-radius:12px}
+.at-canvas{display:block;position:absolute;width:100%;height:100%;inset:0}.at-canvas>g,.at-ring{pointer-events:none}
+.at-sigil{width:28px;height:33px;flex:none}.at-emblem{width:72px}
+.at-region{position:absolute;transform:translate(-50%,-50%);display:flex;flex-flow:column;direction:rtl;align-items:center;justify-content:center;text-align:center;width:16.5%;height:17.6%;font:800 clamp(13px,3.35cqw,22px)/1.3 Cairo,sans-serif;white-space:nowrap;color:#262d27;padding-top:5.1%;pointer-events:none}
+.at-region small{font-size:clamp(11px,2.32cqw,15px);color:#4c371b;font-weight:700;line-height:1.45}
+.at-region.available{pointer-events:auto;cursor:pointer;min-height:44px;min-width:44px}
+.at-region.available:is(:hover,:focus-visible) strong,.at-region.targeted strong{background:#16534f;color:#fff7e5;border-radius:5px;padding:0 4px}
+.at-region:focus-visible{outline:3px solid #14574c;border-radius:32%}
+.at-region.targeted{animation:atPip .33s ease-out}
+@keyframes atPip{0%{translate:0 4px}60%{translate:0 -2px}}
+.at-preview{pointer-events:none}.at-preview .at-region{padding-top:5.8%}
+.at-legend{justify-content:space-around;font-size:13px;font-weight:700;color:var(--ink-3);padding:8px 2px 2px}
+.at-legend span:before{content:'';display:inline-block;border:3px double var(--control);margin-left:5px;width:8px;height:8px;transform:rotate(45deg)}
+.at-legend span:last-child:before{display:none}
+.mp-tiles .mp-pick:is([data-key=battle],[data-key=hilal]){grid-column:auto;gap:6px;padding:6px;min-height:86px;justify-content:center}
+.mp-tiles .mp-pick[data-key=battle]{background:linear-gradient(123deg,#134d48,#275e52);color:#fff2cc;border-color:#885530}
+.mp-tiles .mp-pick[data-key=battle][aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffc472}
+.mp-tiles .mp-pick[data-key=battle] small{color:#fff3d2}
+.mp-tiles .mp-pick:is([data-key=battle],[data-key=hilal]) b{font-size:20px}
+.mp-pick .at-emblem,.mp-tiles .mp-pick[data-key=hilal] .hbadge{width:50px;height:45px}
+.at-lobby{display:grid;gap:7px}
+.at-player{border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+.at-player .btn{min-height:44px;margin:4px auto}
+.at-camp,.at-tip,.at-review,.at-last{background:var(--bg-2);border:1px solid var(--line);border-radius:13px;padding:8px 12px}
+.at-stage{padding:14px;gap:10px;grid-column:1/-1;scroll-margin-top:calc(var(--bar) + 8px)}
+.at-play{grid-column:1/-1;width:100%;display:grid;gap:10px}
+.at-play .mp-result{background:var(--paper);padding:12px;border-radius:16px;border:1px solid var(--line);text-align:center}
+.at-play .mp-result h2{font:700 29px/1.6 var(--amiri)}
+.game-battle.round-live>.salon:not(:has(.seat .mp-danger,.seat button)){display:none}
+.at-topline strong{font:700 24px/1.5 var(--amiri)}
+.at-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(166px,100%),1fr));gap:8px}
+.at-score{border-radius:12px;padding:7px 10px;background:var(--bg-2);border:1px solid var(--line);font-size:15px;gap:7px}
+.at-score.current{border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.at-person{flex:1}.at-person strong{display:block;line-height:1.5;overflow-wrap:anywhere}
+.at-score>b{font-size:24px;color:var(--green)}
+.at-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(285px,1fr);gap:16px;align-items:start}
+.at-orders,.at-confirm,.at-quiz,.at-chat,.at-review{display:grid;gap:10px}
+.at-orders{align-content:start;text-align:start}
+.at-command{border-radius:15px;padding:13px 14px;color:#ffeec9;background:#19414d;line-height:1.65}
+.at-command>div span,.at-command>div strong{display:block}
+.at-command>div span{font-size:14px}
+.at-confirm{grid-template-columns:1fr auto;align-items:center;padding:9px;border-radius:13px;background:var(--bg-2);margin-top:8px;font-size:14px;text-align:center}
+.at-confirm strong{font-size:22px}
+.at-confirm .btn{grid-column:2;grid-row:1/3}
+.at-person small,.at-command strong,.at-last strong,.at-review strong,.at-player{overflow-wrap:anywhere}
+.at-player{min-width:0}.at-camp{min-width:0}
+.game-battle.round-live{max-width:1050px;grid-template-columns:minmax(0,1fr)}
+.at-new-land{animation:atArrival .74s ease-out}
+@keyframes atArrival{0%{fill:#ffec95;stroke:#fff6bd;stroke-width:6}100%{stroke-width:1.6}}
+@media(prefers-reduced-motion:reduce){.at-new-land,.at-region.targeted{animation:none}}
+[data-motion=off] .at-new-land,[data-motion=off] .at-region.targeted{animation:none}
+@media(min-width:761px) and (max-height:830px){.at-layout{grid-template-columns:minmax(0,1.05fr) minmax(300px,1fr)}.at-stage{gap:7px;padding-block:8px}.game-battle.round-live{max-width:990px}.at-score{padding-block:4px}.at-command{padding:8px 12px}}
+.at-confirm:empty,.at-chat:empty{display:none}
+.at-command .at-sigil{width:34px;height:42px}
+.at-quiz h3{font-size:clamp(22px,2.2vw,27px);text-align:start}
+.at-opts{display:grid;gap:7px}
+.at-opts .at-opt.btn{font-weight:650;justify-content:start;text-align:start;white-space:normal;font-size:16px;padding:8px 11px;min-height:46px}
+.at-opt b{border-inline-end:1px solid currentColor;padding-inline-end:10px;color:inherit;flex-shrink:0}
+.at-tip{font-size:14px}
+.at-chat input{width:0;min-height:44px;flex:1;font-size:16px;background:var(--paper);padding:6px 9px}
+.at-chat .btn{min-height:44px}
+.at-chat{background:var(--bg-2);border-radius:14px;padding:10px;gap:5px;font-size:14px}
+.at-notes p{margin:2px 0;overflow-wrap:anywhere}.at-notes b{color:var(--green)}
+.at-last{display:flex;align-items:center;gap:9px;font-size:15px}
+.at-last small{font-size:15px}
+.at-review{margin:8px 0;gap:4px;font-size:15px}
+.at-review p{margin:0}.at-review a{text-decoration:underline;color:var(--green)}
+.at-record summary{min-height:44px;display:list-item;line-height:44px;font-weight:750;color:var(--green)}
+.at-record[open]{max-height:380px;overflow:auto;overscroll-behavior:contain}
+.at-rules p{margin:0}
+@media(max-width:960px){.at-title-area{grid-template-columns:1.05fr 1fr}.at-intro{padding-inline:4px}.at-mode.btn{font-size:15px}.at-layout{grid-template-columns:1.1fr 1fr}}
+@media(max-width:760px){
+ .at-title-area{grid-template-columns:1fr;position:relative;gap:6px;padding:9px}
+ .at-intro{display:contents}.at-landscape{grid-row:3;max-width:410px;width:100%;justify-self:center}.at-intro h1{grid-row:1;font-size:39px;line-height:1.45}.at-kicker{grid-row:2;font-size:13px;margin-top:-5px}
+ .at-intro p{font-size:14px}.at-intro .at-rules-btn{justify-self:center}.at-actions{margin:5px 0 0;gap:7px}.at-modes{margin:0}
+ .at-formats{gap:6px}.at-formats .btn.at-mode{min-height:52px;font-size:14px;padding:4px 1px}
+ .at-page{gap:12px}.at-stage{padding:7px;gap:7px;border-radius:15px}
+ .at-layout{display:flex;flex-flow:column;gap:8px}.at-layout>*{width:100%}
+ .at-layout:not(:has(.at-quiz)) .at-orders{display:contents}
+ .at-layout:not(:has(.at-quiz)) .at-command{order:-1}
+ .at-layout:has(.at-quiz) .at-orders{order:-1}
+ .at-scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.at-score{font-size:14px;padding:5px 6px}.at-score>b{font-size:19px}.at-score small{font-size:12px}.at-score .at-sigil{width:22px}
+ .at-command{padding:7px 10px;line-height:1.55}.at-command>div span{font-size:13px}.at-topline strong{font-size:21px}.at-legend{font-size:12px}
+ .at-confirm{grid-template-columns:1fr auto;padding:5px;gap:1px 6px}.at-confirm .btn{grid-column:2;grid-row:1/3;min-height:44px}.at-confirm strong{font-size:20px}.at-confirm span{font-size:13px}
+ .mp-tiles .mp-pick:is([data-key=hilal],[data-key=battle]){flex-direction:column}
+ .at-study-top{display:grid}.at-topics{gap:5px}.at-topics .btn{padding-inline:7px}
+ .at-ocean{border-radius:13px}.at-legend span:before{display:none}
+ [data-page=online]:has(.at-stage) .view{padding-inline:4px}
+}
+@media(max-width:365px){.at-mode small{font-size:12px}.at-score{font-size:12px}.at-region{font-size:12px}.at-player{font-size:13px}.at-camp{padding:5px}.at-legend{font-size:12px}}
+.at-brief{display:grid;gap:8px}.at-brief-name{display:flex;gap:8px;align-items:center;justify-content:space-between}.at-brief-name .at-emblem{display:none}.at-brief-name h2{font:700 26px/1.5 var(--amiri);margin:0}.at-brief-name button{margin-inline-start:auto}
+@media(max-width:760px){.at-brief-map{display:none}.at-brief-name h2{display:block;font-size:22px}.at-brief-name .at-emblem{display:block;width:45px}.entry-layout:has(.at-brief){gap:8px}.entry-layout:has(.at-brief)>.mp-sub{font-size:13px}.at-brief-name button{font-size:13px;padding-inline:7px}}
+.court .gate-night,.court .portal,.court .friends,.court .journal{z-index:3}
+.court .playtable:is(.cipher,.spy){z-index:2}
+@media(max-width:600px) and (max-height:670px){.court{min-height:520px}.court .journal{top:94%}}
+
 </style>
 </head>
 <body>
@@ -1745,6 +1895,7 @@ function hVista(compact=false){
 }
 
 function gameArt(id,resume=false){
+ if(id==='battle')return __require('src/app/views/battle.js').emblemMap();
  if(id==='hilal')return hBadge();
  const board=vector('-222 -180 444 352','game-art');
  const diamond=id==='mines'||id==='xo';
@@ -1860,6 +2011,7 @@ const accountView = __require("src/app/views/account.js");
 const onlineView = __require("src/app/views/online.js");
 const crescentView=__require("src/app/views/hilal.js");
 const ROUTES = {
+  battle:__require('src/app/views/battle.js'),
   hilal:crescentView,
   online:onlineView, daily:knowledgeView,
   '': homeView,
@@ -1880,6 +2032,7 @@ const NAV = [
   { id: 'xo', label: 'إكس أو' },
   { id: 'cipher', label: 'شفرة' },
   { id: 'spy', label: 'الجاسوس' },
+  { id: 'battle', label: 'معركة العلم' },
   { id: 'hilal', label: 'سِرّ الهلال' },
   { id: 'knowledge', label: 'المعرفة' },
   { id: 'compete', label: 'تنافس' },
@@ -1962,7 +2115,7 @@ function boot() {
     arcadeView.hideSecret();onlineView.hideSecret?.();crescentView.hideSecret();
     const items=NAV.map(n=>el('a',{href:'#/'+n.id,'aria-current':ctx.route===n.id?'page':'false',onclick:e=>{
       if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();closeModal();navigate(n.id)}
-    }},icon(({online:'people',mines:'flag',compete:'trophy',daily:'today',hilal:'moon'})[n.id]||n.id),n.label,icon('left')));
+    }},icon(({online:'people',mines:'flag',compete:'trophy',daily:'today',hilal:'moon',battle:'trophy'})[n.id]||n.id),n.label,icon('left')));
     const list=el('nav',{class:'quick',onkeydown:e=>{
       const i=items.indexOf(document.activeElement);
       if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
@@ -3596,7 +3749,8 @@ function render(ctx,root){
  const night=h('button',{type:'button',class:'gate-night','aria-label':'سِرّ الهلال',onclick:e=>go('hilal',e.currentTarget)},
    hBadge(),h('span',{},h('strong',{},'سِرّ الهلال')),icon('left'));
  access.setAttribute('aria-label','العب مع أصحابك · مجلس الأصدقاء');
- stage.append(scenery,night,...portals.map(([id,label,ic])=>link('portal gate-'+id,id,icon(ic),label)),poolArt(),access);
+ const atlasGate=h('button',{type:'button',class:'gate-night gate-battle','aria-label':'معركة العلم',onclick:e=>go('battle',e.currentTarget)},gameArt('battle'),h('span',{},h('strong',{},'معركة العلم')),icon('left'));
+ stage.append(scenery,night,atlasGate,...portals.map(([id,label,ic])=>link('portal gate-'+id,id,icon(ic),label)),poolArt(),access);
  for(const [id,name] of [['mines','المنجم'],['xo','إكس أو'],['cipher','شفرة'],['spy','الجاسوس']]){
    const returning=id==='mines'&&resume;
    stage.append(h('button',{type:'button',class:'playtable '+id+(returning?' ongoing':''),dataset:{game:id},onclick:e=>go(id,e.currentTarget)},
@@ -3747,9 +3901,10 @@ function render(ctx, root) {
     return;
   }
   const sub=new URLSearchParams(location.hash.split('?')[1]||'').get('section');
-  const tabs=[['reading','قراءة'],['adhkar','الأذكار'],['history','التاريخ'],['arabic','اللغة'],['ethics','الأخلاق'],['sources','المصادر']];
+  if(['arabic','history','ethics'].includes(sub)){location.replace('#/battle?subject='+sub);return}
+  const tabs=[['reading','الكتب والورد'],['adhkar','الأذكار']];
   let activeTab=tabs.some(t=>t[0]===sub)?sub:'reading';
-  const tabBar = el('nav', { class: 'index', 'aria-label': 'أقسام المعرفة', style: { marginBottom: '12px' } });
+  const tabBar = el('nav', { class: 'index library-index', 'aria-label': 'أقسام المعرفة', style: { marginBottom: '12px' } });
   const panel = el('div', { id: 'knowledgePanel', role: 'region','aria-label':'محتوى المكتبة' });
 
   function draw(time=new URLSearchParams(location.hash.split('?')[1]||'').get('time')) {
@@ -3765,13 +3920,11 @@ function render(ctx, root) {
     clear(panel);
     if (activeTab === 'reading') shelf.library(panel,g=>{activeTab='adhkar';draw(g);panel.scrollIntoView({block:'start'});tabBar.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})});
     else if(activeTab==='adhkar')dhikr.render(panel,time,ctx);
-    else if (activeTab === 'sources') drawSources(panel);
-    else drawQuizBank(panel, activeTab);
+
   }
 
   mount(root,el('section',{class:'library'},
-    el('aside',{class:'panel'},icon('knowledge'),el('h2',{},'مكتبة المعرفة'),tabBar,
-      el('button',{class:'btn primary',onclick:()=>ctx.navigate('daily')},icon('today'),'سؤال اليوم')),
+    el('aside',{class:'panel'},icon('knowledge'),el('h2',{},'مكتبة المعرفة'),tabBar),
     el('div',{class:'panel leaves'},panel)));
   draw();
 }
@@ -3892,17 +4045,7 @@ function quizCardStatic(item,report) {
   return wrap;
 }
 
-function drawSources(panel) {
-  panel.append(el('h2',{},'المصادر'),el('p',{class:'sub'},'لكل سؤال رابط مرجعه بعد الإجابة. تفتح الروابط في تبويب جديد.'));
-  panel.append(el('h3',{class:'k-group'},'الأذكار'),
-   ...[['أذكار اليوم · فهرس الصيغ','https://alazkar.today/'],['الدرر السنية · أذكار الصباح والمساء','https://dorar.net/index.php/azkar/adhkar/343'],['الدرر السنية · أذكار النوم','https://dorar.net/index.php/azkar/adhkar/355']].map(([title,url])=>el('a',{class:'k-source',href:url,target:'_blank',rel:'noreferrer noopener'},icon('knowledge'),title)));
-  for(const key of ['ethics','history','arabic']){
-   const refs=new Set(BANKS[key].map(q=>q.ref));
-   panel.append(el('h3',{class:'k-group'},CATEGORIES[key].ar),...[...refs].map(reference));
-  }
-}
-
-Object.assign(exports, { render, teardown });
+Object.assign(exports,{render,teardown,drawQuizBank});
 });
 
 __def("src/app/views/minesweeper.js", function (exports, __require) {
@@ -4199,6 +4342,7 @@ __def("src/app/views/online.js", function (exports, __require) {
 const {el:h,mount,cleanName}=__require("src/ui/dom.js");
 const {arDigits:ar}=__require("src/core/timer.js");
 const {BAKED,CFG,ROOM,suites,failures,safeSet,saved,valid,normalize,codeOK,randomHex,checkSeat,LIMITS}=__require('src/rooms/transport.js');
+const battle=__require('src/app/views/battle.js');
 const hilal=__require('src/app/views/hilal.js');
 const tag=(text,cls='mp-sub')=>h('p',{class:cls},text);
 const box=(cls,...kids)=>h('div',{class:cls},...kids);
@@ -4221,22 +4365,25 @@ function render(ctx,root){
  const client=__require('src/rooms/session.js').createSeat();let privacyVersion=0;
  coverPrivate=()=>hideRole();
  const params=new URLSearchParams(location.hash.split('?')[1]||'');
+ let quickBattle=params.get('game')==='battle';
+ let format=Object.hasOwn(battle.formats,params.get('format'))?params.get('format'):'duel';
  const last=saved(ROOM),invited=normalize(params.get('room'));
  const forceNew=params.get('new')==='1'&&!invited;
  const app=box('mp');mount(root,app);
  const config=BAKED;
  let local=invited?params.get('local')==='1':!!(!forceNew&&last.code&&last.local&&last.project==='practice');
- let name=invited?'':cleanName(last.name||ctx.state.settings.playerName,'',20),game=params.get('game')==='hilal'?'hilal':'xo',code=invited,joining=!!invited||params.get('join')==='1';
+ let name=invited?'':cleanName(last.name||ctx.state.settings.playerName,'',20),game=params.get('game')==='battle'?'battle':params.get('game')==='hilal'?'hilal':'xo',code=invited,joining=!!invited||params.get('join')==='1';
  let s=null,closed=false,busy=false,timer,refreshAfter=false,loading=false,failed=0,connected=false,restoreCode='';
  let draft=[],flag=false,card='',secretTimer,draftText='',pendingVote=null,queuedAt=0;
  let chosenTicket='',createFingerprint='',lastRender='';
 
+ const war=battle.desk(ctx,send);
  const desk=hilal.desk(ctx,{paint:()=>{if(!busy)draw()},act:q=>{if(!busy)send('move',q)},reveal:step=>send('reveal',{step}),hide:()=>hideRole()});
  const seats=()=>s?.people||[];
  const owner=()=>s?.host===seats()[s?.me]?.id;
  const shareURL=()=>location.href.split('#')[0].split('?')[0]+'#/online?room='+s.code+(local?'&local=1':'');
  const routeHome=()=>{try{history.replaceState(null,'','#/online')}catch{}};
- function sound(kind){if(s?.game!=='hilal'&&game!=='hilal'&&!document.hidden)ctx.sound(kind)}
+ function sound(kind){if(s?.game==='battle'||game==='battle')return;if(s?.game!=='hilal'&&game!=='hilal'&&!document.hidden)ctx.sound(kind)}
  function clearFeedback(){
   const msg=app.querySelector('#room-error');if(msg)msg.textContent='';
   for(const i of app.querySelectorAll('[aria-invalid]')) i.removeAttribute('aria-invalid');
@@ -4260,7 +4407,7 @@ function render(ctx,root){
  function status(){
    const b=app.querySelector('.mp-status');
    if(b){
-     b.textContent=failed?'بنرجع للغرفة':busy?'جارٍ الإرسال…':local?(s?ar(seats().length)+' من '+ar(LIMITS[s.game][1])+' مقاعد':'تجربة محلية'):connected?'اتصال مباشر':'مزامنة دورية';
+     b.textContent=failed?'بنرجع للغرفة':busy?'جارٍ الإرسال…':local?(s?ar(seats().length)+' من '+ar(s.atlas?.limit||LIMITS[s.game][1])+' مقاعد':'تجربة محلية'):connected?'اتصال مباشر':'مزامنة دورية';
      b.dataset.pending=String(!!failed||busy);
    }
    app.setAttribute('aria-busy',String(busy));
@@ -4277,7 +4424,7 @@ function render(ctx,root){
    if(s?.game==='hilal')desk.reset();
    if(repaint&&['spy','hilal'].includes(s?.game))draw();
  }
- function clearTurn(){hideRole(false);desk.reset();draft=[];flag=false;draftText='';pendingVote=null}
+ function clearTurn(){hideRole(false);desk.reset();war.reset();draft=[];flag=false;draftText='';pendingVote=null}
  function stop(){clearTimeout(timer);client.disconnect();connected=false}
  function reset(){
    stop();clearTurn();s=null;local=false;failed=0;code='';joining=false;lastRender='';restoreCode='';chosenTicket='';client.release();routeHome();draw();
@@ -4353,6 +4500,7 @@ function render(ctx,root){
    if(closed||busy||document.hidden)return;
    if(failed&&s){warn('network');poll();return}
    const req={action,code:s?.code||code,...extra};
+   if(s?.game==='battle'&&['ready','start'].includes(action))req.line=s.atlas.line;
    if(s?.game==='hilal'&&['ready','start'].includes(action))req.line=s.night.line;
    if(s?.game==='hilal'&&action==='move'&&card)hideRole();
    const opening=privacyVersion;busy=true;clearTimeout(timer);status();
@@ -4363,7 +4511,7 @@ function render(ctx,root){
     const next=await call(req);if(closed)return;
     if(next.left){reset();return}
     if(action==='reveal'&&opening!==privacyVersion)delete next.card;
-    if(action==='create'||action==='join'){game=next.game;routeHome();code='';chosenTicket='';window.scrollTo(0,0)}
+    if(action==='create'||action==='join'){quickBattle=false;game=next.game;routeHome();code='';chosenTicket='';window.scrollTo(0,0)}
     if(action==='move'){if(extra.mode==='say')draftText='';if(extra.mode==='vote')pendingVote=null;sound('tap')}
     update(next);
    }catch(e){
@@ -4383,9 +4531,9 @@ function render(ctx,root){
    if(!name||!/[\p{L}\p{N}]/u.test(name)){app.querySelector('[name=player]')?.focus();return warn('text')}
    if(!local&&!valid(config)){return warn('config')}
    if(create){
-     const fp=JSON.stringify([game,name,local,config.url]);
+     const fp=JSON.stringify([game,name,local,config.url,format]);
      if(!chosenTicket||fp!==createFingerprint){createFingerprint=fp;chosenTicket=randomHex(16)}
-     send('create',{game,name,request:chosenTicket,...(game==='hilal'?{edition:'kusuf',pickRoles:true}:{})});
+     send('create',{game,name,request:chosenTicket,...(game==='battle'?{format}:game==='hilal'?{edition:'kusuf',pickRoles:true}:{})});
    }else{
      if(!codeOK(code)){app.querySelector('[name=code]')?.focus();return warn('code')}
      send('join',{code,name});
@@ -4426,18 +4574,22 @@ function render(ctx,root){
    const picks=box('picks',head('اختَر لعبة'),box('mp-tiles',...Object.entries(suites).map(([id,[name,limit]])=>
      h('button',{type:'button',class:'mp-pick','aria-pressed':String(game===id),'data-key':id,onclick:()=>{if(!busy){game=id;draw()}}},
        gameArt(id),box('',h('b',{},name),h('small',{},limit))))),
-     box('mp-note',h('strong',{},suites[game][0]+' · '+suites[game][1]),tag(suites[game][2]),game==='hilal'?btn('طريقة اللعب',()=>hilal.how(ctx),'sm ghost'):null));
+     box('mp-note',h('strong',{},suites[game][0]+' · '+suites[game][1]),tag(suites[game][2]),game==='battle'?btn('طريقة اللعب',()=>battle.how(ctx),'sm ghost'):game==='hilal'?btn('طريقة اللعب',()=>hilal.how(ctx),'sm ghost'):null));
    const info=local?tag('الكود المحلي يشتغل في تبويبات المتصفح ده بس. لو صاحبك على جهاز تاني، اختار «عبر الإنترنت».','mp-warn'):
      !canPlay?tag('لم يُربط خادم لُبّ بعد. يلزم عنوان المشروع ومفتاح النشر وتشغيل خدمة الغرف. التجربة المحلية متاحة الآن.','mp-warn'):
      tag(joining?'اكتب اسمك والصق الكود أو رابط الدعوة.':'لأصحابك على أي جهاز. اختار اللعبة واكتب اسمك، وبعد الإنشاء شارك الكود أو رابط الدعوة.');
-   const controls=box('entry-controls',h('label',{},'اسم مستعار',nick),
+   const direct=quickBattle&&game==='battle'&&!joining;
+   const preview=direct?box('picks at-brief',box('at-brief-map',battle.demo()),box('at-brief-name',gameArt('battle'),head('معركة العلم'),btn('غيّر اللعبة',()=>{if(!busy){quickBattle=false;draw()}},'sm ghost'))):null;
+   const controls=box('entry-controls',
+    !joining&&game==='battle'?battle.choices(format,k=>{if(!busy){format=k;draw()}}):null,
+    h('label',{},'اسم مستعار',nick),
     joining?h('label',{},'كود الغرفة',entryCode,h('small',{id:'room-help',class:'mp-sub'},'٨ حروف وأرقام. تقدر تلصق الرابط كاملًا.')):null,
     h('div',{class:'room-error',id:'room-error',role:'alert','aria-atomic':'true'}),
     btn(joining?'انضم للغرفة':'أنشئ غرفة '+suites[game][0],()=>enter(!joining),'primary',{disabled:!canPlay}),
     h('div',{class:'mp-send mp-sub',role:'status'}),
     tag('نتائج المجلس منفصلة عن نقاط اللعب الفردي.'));
    return box('mp-surface entry-layout'+(joining?' joining':''),title,mode,choose,info,
-    joining?box('invitation',councilArt(),head(invited?'دعوة إلى المجلس':'ادخل بكود الغرفة'),tag('بعد الانضمام هتشوف اللعبة واللاعبين قبل الاستعداد.')):picks,controls);
+    joining?box('invitation',councilArt(),head(invited?'دعوة إلى المجلس':'ادخل بكود الغرفة'),tag('بعد الانضمام هتشوف اللعبة واللاعبين قبل الاستعداد.')):preview||picks,controls);
  }
  function resultSound(){
    const r=s.result;
@@ -4452,6 +4604,7 @@ function render(ctx,root){
  }
  function resultText(){
    const r=s.result;
+   if(s.game==='battle')return battle.result(s);
    if(s.game==='hilal')return hilal.result(s);
    if(r.type==='caught')return r.spy===s.me?'اكتشفوا إنك الجاسوس. فاز الفريق!':'كشفتوا الجاسوس! فاز فريقكم.';
    if(r.type==='escaped'&&r.spy===s.me)return r.tie?'تعادلت الأصوات. نجحت في الهروب!':'فزت! نجحت في الهروب.';
@@ -4471,28 +4624,28 @@ function render(ctx,root){
     local?btn('ابدأ غرفة عبر الإنترنت',()=>confirm(ctx,'اخرج من التجربة المحلية؟','هتغادر المقعد المحلي وتقدر تنشئ غرفة جديدة لأصحابك على الإنترنت.',()=>send('leave'),'غادر التجربة'),'ghost'):null);
  }
  function lobby(){
-   const min=LIMITS[s.game][0],p=s.people[s.me],need=Math.max(0,min-s.people.length);
+   const min=s.atlas?.limit||LIMITS[s.game][0],p=s.people[s.me],need=Math.max(0,min-s.people.length);
    const ready=!need&&(s.game!=='hilal'||hilal.playable(s))&&s.people.every(p=>!p.away&&(p.ready||p.id===s.host));
    return box('mp-stack mp-stage mp-surface mp-lead',
     head(s.note||'ادعُ أصحابك إلى الطاولة'),tag('المشرف · '+seats().find(p=>p.id===s.host).name),invite(),
-    s.game==='hilal'?hilal.lobby(s,send):box('mp-note',h('strong',{},suites[s.game][0]+' · '+suites[s.game][1]),tag(suites[s.game][2])),
+    s.game==='battle'?battle.lobby(s,send,ctx):s.game==='hilal'?hilal.lobby(s,send):box('mp-note',h('strong',{},suites[s.game][0]+' · '+suites[s.game][1]),tag(suites[s.game][2])),
     owner()?btn('ابدأ الجولة',()=>send('start'),'primary',{disabled:!ready}):
      btn(p.ready?'إلغاء الاستعداد':'أنا جاهز',()=>send('ready',{value:!p.ready}),p.ready?'':'primary',{disabled:!p.ready&&!!s.night?.roles&&!s.night.roles[s.me]}),
-    tag(s.game==='hilal'&&!hilal.playable(s)?hilal.waiting(s):need?'محتاجين '+(need===1?'لاعب كمان':need===2?'لاعبين كمان':ar(need)+' لاعبين كمان'):!ready?(owner()?'في انتظار استعداد أصحابك.':p.ready?'في انتظار بقية اللاعبين.':'اضغط «أنا جاهز» عشان تقدروا تبدأوا.'):owner()?'كلنا جاهزين. ابدأ الجولة.':'الكل جاهز. في انتظار صاحب الغرفة.','mp-sub'));
+    tag(s.game==='battle'&&need?battle.waiting(s):s.game==='hilal'&&!hilal.playable(s)?hilal.waiting(s):need?'محتاجين '+(need===1?'لاعب كمان':need===2?'لاعبين كمان':ar(need)+' لاعبين كمان'):!ready?(owner()?'في انتظار استعداد أصحابك.':p.ready?'في انتظار بقية اللاعبين.':'اضغط «أنا جاهز» عشان تقدروا تبدأوا.'):owner()?'كلنا جاهزين. ابدأ الجولة.':'الكل جاهز. في انتظار صاحب الغرفة.','mp-sub'));
  }
  function turnIndex(){
   if(s.phase!=='playing')return -1;
-  if(s.game==='xo'||s.game==='hilal')return s.turn;
+  if(s.game==='xo'||s.game==='hilal'||s.game==='battle')return s.turn;
   if(s.game==='spy'&&s.seen===seats().length&&s.talk.length<2*seats().length)return Math.floor((s.talk.length+1)/2)%seats().length;
   return -1;
  }
  function people(){
-   const max=LIMITS[s.game][1],lobby=s.phase==='lobby',turn=turnIndex();
+   const max=s.atlas?.limit||LIMITS[s.game][1],lobby=s.phase==='lobby',turn=turnIndex();
    const rail=h('div',{class:'seats n'+max,tabindex:'0',role:'list','aria-label':'مقاعد المجلس',onkeydown:e=>{
       if(e.target!==e.currentTarget)return;
       if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.currentTarget.scrollBy({left:e.key==='ArrowLeft'?-145:145})}
    }});
-   const positions=max===2?[[83,50],[17,50]]:max===4?[[83,29],[17,29],[83,73],[17,73]]:[[68,11],[87,28],[88,50],[87,72],[68,89],[32,89],[13,72],[12,50],[13,28],[32,11]];
+   const positions=max===3?[[83,31],[17,31],[50,85]]:max===2?[[83,50],[17,50]]:max===4?[[83,29],[17,29],[83,73],[17,73]]:[[68,11],[87,28],[88,50],[87,72],[68,89],[32,89],[13,72],[12,50],[13,28],[32,11]];
    for(let i=0;i<(lobby?max:seats().length);i++){
      const p=seats()[i],host=p?.id===s.host,mine=i===s.me,active=i===turn;
      const ready=!!p&&!p.away&&(p.ready||host);
@@ -4500,7 +4653,7 @@ function render(ctx,root){
      if(!p)state='فارغ';
      else if(p.away)state='منقطع';
      else if(s.phase==='playing')state=active?(mine?'دورك':'دوره'):s.game==='cipher'?ar(s.attempts[i])+' من ١٠':s.game==='xo'?'ينتظر':'يلعب';
-     else if(s.phase==='done')state=s.game==='spy'?voteCount(s.result.counts[i]):s.result.player===i?'الفائز':'انتهت';
+     else if(s.phase==='done')state=s.game==='battle'?(s.result.winners.includes(s.atlas.sides[i])?'متصدّر':'انتهت'):s.game==='spy'?voteCount(s.result.counts[i]):s.result.player===i?'الفائز':'انتهت';
      if(p&&s.game==='hilal'&&!lobby&&!p.away){
        const n=s.night;
        state=(n.coop?'':hilal.names[n.sides[i]]+' · ')+hilal.role(s,i);
@@ -4586,9 +4739,9 @@ function render(ctx,root){
     h('span',{class:'mp-status',role:'status'}),waiting?null:codeTag(s.code)),
     failed?box('mp-warn',tag('بنرجع للغرفة. هنتأكد من آخر نقلة قبل ما نكمّل.'),btn('إعادة المحاولة',poll,'primary')):null,
     people(),
-    waiting?lobby():box(s.game==='hilal'?'h-live':'mp-stack mp-surface mp-stage mp-lead',
+    waiting?lobby():box(s.game==='battle'?'at-play':s.game==='hilal'?'h-live':'mp-stack mp-surface mp-stage mp-lead',
       done?box('mp-result'+(s.result.type==='eclipse'?' h-shade':''),s.result.type==='eclipse'?hilal.eclipsePanel(s):head(resultText()),owner()?btn('جولة جديدة',()=>send('again'),'primary'):tag('انتظر المشرف لفتح جولة جديدة بنفس الكود.')):null,
-      s.game==='hilal'?desk.table(s,card):({xo,mines,cipher,spy})[s.game]()),departure());
+      s.game==='battle'?war.table(s):s.game==='hilal'?desk.table(s,card):({xo,mines,cipher,spy})[s.game]()),departure());
  }
  function draw(){
    if(closed)return;
@@ -7334,6 +7487,129 @@ Object.assign(exports, { defaultState, normalize, createStore, importV5, SCHEMA_
 });
 
 __def("src/rooms/rules.js", function (exports, __require) {
+const {BANKS}=__require('src/content/index.js');
+// Atlas rules. Only the server (or the isolated local room) holds the deck and correct option.
+const formats={duel:2,trio:3,free:4,teams:4};
+const domains=['history','arabic','ethics'];
+const places=['الساحل','الصخر','السرو','المرفأ','السهل','النخيل','الجبل','الواحة','المرج','المنارة','الوادي','الخور','النبع','التلال','الرمل','القصب','الصفا','الروضة','المرسى'];
+const points=[];
+for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)if(Math.abs(x+y)<=2)points.push([x,y]);
+const adj=points.map(([x,y])=>points.map(([u,v],i)=>Math.max(Math.abs(x-u),Math.abs(y-v),Math.abs(x+y-u-v))===1?i:-1).filter(i=>i>=0));
+function atlasRules(rand,check,clean){
+ const series=n=>Array.from({length:n},(_,i)=>i);
+ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+ function setup(r,q){
+   const type=q.format??'duel';
+   check(typeof type==='string'&&Object.hasOwn(formats,type),'formation');
+   r.format=type;r.line=0;
+   if(type==='teams')r.people[0].camp=0;
+ }
+ const teams=r=>r.format==='teams';
+ const side=(r,i)=>teams(r)?r.people[i].camp:i;
+ const count=r=>teams(r)?2:formats[r.format];
+ function assign(r,p){
+   check(r.people.length<formats[r.format],'full');
+   if(teams(r))p.camp=r.people.filter(x=>x.camp===0).length<=r.people.length/2?0:1;
+   r.line++;
+ }
+ function change(r,i,q){
+   check(teams(r)&&q.mode==='camp'&&q.line===r.line,'changed');
+   const me=r.people[i],other=1-me.camp;
+   if(r.people.filter(p=>p.camp===other).length===2){
+    const peer=r.people.find(p=>p.id===q.swap&&p.camp===other);
+    check(peer,'formation');
+    if(r.proposal?.from===peer.id&&r.proposal.to===me.id){
+      peer.camp=me.camp;me.camp=other;
+    }else{r.proposal={from:me.id,to:peer.id};r.line++;return}
+   }else me.camp=other;
+   delete r.proposal;r.line++;for(const p of r.people)p.ready=false;
+ }
+ function removed(r){delete r.proposal;r.line++}
+ function launch(r){
+  const sides=count(r);
+  check(r.people.length===formats[r.format]&&(!teams(r)||r.people.filter(p=>p.camp===0).length===2),'formation');
+  delete r.proposal;
+  const decks={},prior=new Set(r.prevQs||[]);
+  for(const k of domains){
+   const ids=series(BANKS[k].length);
+   decks[k]=[...shuffle(ids.filter(i=>prior.has(k+i))),...shuffle(ids.filter(i=>!prior.has(k+i)))];
+  }
+  r.prevQs=[];
+  r.g={grid:places.map(()=>-1),fort:series(sides).map(()=>-1),fields:shuffle(places.map((_,i)=>domains[i%3])),
+   decks,turnNo:0,stage:'base',step:0,side:(r.round-1)%sides,correct:series(sides).map(()=>0),target:-1,log:[],notes:[],pick:null};
+  r.g.turn=captain(r);
+ }
+ function captain(r){
+  const g=r.g, list=series(r.people.length).filter(i=>side(r,i)===g.side);
+  const cycle=Math.floor(g.turnNo/count(r));
+  return list[(cycle+Math.floor((r.round-1)/count(r)))%list.length];
+ }
+ function reachable(g){
+  return series(places.length).filter(i=>g.stage==='base'?adj[i].length<6&&g.grid[i]===-1&&!adj[i].some(j=>g.fort.includes(j)):
+   g.stage==='choose'&&g.grid[i]!==g.side&&!g.fort.includes(i)&&adj[i].some(j=>g.grid[j]===g.side));
+ }
+ const scores=g=>g.fort.map((_,c)=>g.grid.reduce((a,x,i)=>a+(c===x?(i===9?2:1):0),0));
+ function move(r,i,q,finish){
+  const g=r.g,S=count(r);
+  check(q.step===g.step,'changed');
+  check(side(r,i)===g.side,'turn');
+  if(q.mode==='note'||q.mode==='suggest'){
+   check(teams(r),'turn');
+   if(q.mode==='note'){
+    const text=clean(q.text,96);g.notes.push({i,text});g.notes=g.notes.slice(-5);
+   }else{
+    check(i!==g.turn&&g.stage==='quiz'&&Number.isInteger(q.at)&&q.at>=0&&q.at<4,'turn');
+    g.pick=q.at;
+   }
+   return;
+  }
+  check(i===g.turn,'turn');
+  if(g.stage==='base'||g.stage==='choose'){
+   const k=q.at;
+   check(q.mode==='land'&&reachable(g).includes(k),'land');
+   if(g.stage==='base'){
+    g.fort[g.side]=k;g.grid[k]=g.side;g.side=(g.side+1)%S;
+    if(!g.fort.includes(-1))g.stage='choose';
+    g.turn=captain(r);g.notes=[];
+   }else{
+    const field=g.fields[k],idx=g.decks[field].pop(),item=BANKS[field][idx],order=shuffle([0,1,2,3]);
+    r.prevQs.push(field+idx);
+    g.quiz={field,prompt:item.q,options:order.map(a=>item.options[a])};
+    g.solution={answer:order.indexOf(item.answer),why:item.why,ref:item.ref};
+    g.target=k;g.stage='quiz';g.pick=null;
+   }
+  }else{
+   check(g.stage==='quiz'&&q.mode==='answer'&&Number.isInteger(q.at)&&q.at>=0&&q.at<4,'changed');
+   const hit=q.at===g.solution.answer,at=g.target,was=g.grid[at];
+   g.log.push({i,side:g.side,at,was,hit,choice:q.at,...g.quiz,...g.solution});
+   if(hit){g.grid[at]=g.side;g.correct[g.side]++}
+   delete g.quiz;delete g.solution;g.notes=[];g.pick=null;g.target=-1;
+   g.turnNo++;
+   if(g.turnNo===S*6){
+    const totals=scores(g),best=Math.max(...totals);
+    const leaders=series(S).filter(c=>totals[c]===best);
+    const top=Math.max(...leaders.map(c=>g.correct[c]));
+    const winners=leaders.filter(c=>g.correct[c]===top);
+    g.stage='end';g.turn=-1;finish(r,{type:winners.length>1?'draw':'conquest',winners,totals});
+   }else{g.stage='choose';g.side=(g.side+1)%S;g.turn=captain(r)}
+  }
+  g.step++;r.lastPlayer=i;
+ }
+ function project(r,s,i){
+  const a=s.atlas={format:r.format,limit:formats[r.format],sides:r.people.map((_,k)=>side(r,k)),line:r.line};
+  if(r.phase==='lobby'){
+   if(teams(r)&&r.proposal&&[r.proposal.from,r.proposal.to].includes(r.people[i].id))a.proposal=r.proposal;
+   return;
+  }
+  const g=r.g;s.turn=g.turn;
+  for(const k of ['grid','fort','fields','step','side','turnNo','target','stage','correct','log'])a[k]=g[k];
+  a.options=reachable(g);a.scores=scores(g);
+  if(g.stage==='quiz')a.quiz=g.quiz;
+  if(teams(r)&&side(r,i)===g.side&&r.phase==='playing'){a.notes=g.notes;a.pick=g.pick}
+ }
+ return {assign,change,removed,launch,move,project,setup};
+}
+
 // Sirr al-Hilal. Each deal draws a cluster of four in each of five classic lanes or six in the Sahar edition.
 // The words before a bar are also suggestions in the guide's vocabulary.
 const lanes=[
@@ -7540,7 +7816,7 @@ function nightRules(randomInt,check){
 
 // Shared rule set. In network mode this module runs on the server only.
 // Each command operates on a private snapshot. The transport commits it atomically.
-const LIMITS={xo:[2,2],mines:[2,4],cipher:[2,4],spy:[3,10],hilal:[2,10]};
+const LIMITS={xo:[2,2],mines:[2,4],cipher:[2,4],spy:[3,10],hilal:[2,10],battle:[2,4]};
 const ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const TTL=2*60*60*1000, STALE=90000;
 const WORDS=['مطار','قهوة','مكتبة','ملعب','قطار','بحر','جبل','مدرسة','مسرح','مزرعة','قارب','طاحونة','منارة','صيدلية','حافلة','متحف','فندق','سفينة','مخبز','مطر','قصر','بوصلة','مفتاح','جسر','منطاد','حديقة','قلعة','مرآة','سجادة','واحة','مستشفى','خيمة','محكمة','نهر','استاد','مصنع','حدّاد','مصباح','خريطة','ميناء','نخلة','قمر','مسبح','سوق','كاميرا','مطبخ','خوذة','طابع بريد'];
@@ -7567,10 +7843,13 @@ function createRoom(code,uid,req,now) {
   const p=person(uid,req.name,now);
   const room={code,game:req.game,host:p.id,people:[p],phase:'lobby',round:0,revision:1,channel:makeCode(32),until:now+TTL,note:''};
   if(req.game==='hilal'){p.side=0;room.chiefs=[];room.line=0;if(req.pickRoles===true)room.pickRoles=true;if(['sahar','kusuf'].includes(req.edition))room.edition=req.edition}
+  if(req.game==='battle')atlas.setup(room,req);
   return room;
 }
+const atlas=atlasRules(randomInt,requireThat,clean);
 const hilal=nightRules(randomInt,requireThat);
 function start(r){
+  if(r.game==='battle')atlas.launch(r);
   if(r.game==='hilal')hilal.round(r);
   const pp=r.people, n=pp.length;
   if(r.game==='xo')r.g={board:Array(9).fill(''),turn:(r.round-1)%2,line:[]};
@@ -7635,6 +7914,7 @@ function spyMove(r,i,q){
   }
 }
 function move(r,i,q) {
+  if(r.game==='battle')return atlas.move(r,i,q,finish);
   if(r.game==='hilal')hilal.move(r,i,q,finish);
   const g=r.g;
   if(r.game==='xo'){
@@ -7664,6 +7944,7 @@ function lobby(r,note){
 }
 function removePerson(r,out) {
   r.people=r.people.filter(p=>p!==out);
+  if(r.game==='battle')atlas.removed(r);
   if(r.game==='hilal'){r.line++;r.chiefs=r.chiefs.map(x=>x===out.id?null:x)}
   if(r.pickRoles&&r.people.length===3){
     // Two teams have merged. Let the remaining players choose a shared guide.
@@ -7687,6 +7968,7 @@ function apply(r,uid,q,now) {
       hilal.assign(r,p);r.line++;
       if(r.people.length===3){for(const seat of r.people)seat.ready=false}
     }
+    if(r.game==='battle')atlas.assign(r,p);
     r.people.push(p);
   }else{
     requireThat(me,'member');
@@ -7711,9 +7993,10 @@ function apply(r,uid,q,now) {
         case 'start':
           requireThat(me.id===r.host&&r.phase==='lobby','host');
           requireThat(r.people.length>=LIMITS[r.game][0]&&r.people.every(p=>(p.id===r.host||p.ready)&&now-p.last<STALE),'wait');
-          if(r.game==='hilal')requireThat(q.line===r.line,'changed');
+          if(r.game==='hilal'||r.game==='battle')requireThat(q.line===r.line,'changed');
           r.round++;r.phase='playing';r.note='';start(r);break;
         case 'move':
+          if(r.game==='battle'&&r.phase==='lobby'){atlas.change(r,i,q);break}
           if(r.game==='hilal'&&r.phase==='lobby'){hilal.change(r,i,q);break}
           requireThat(r.phase==='playing','changed');move(r,i,q);break;
         case 'again':
@@ -7739,6 +8022,7 @@ function view(r,uid,now,reveal=false) {
   const s={code:r.code,game:r.game,phase:r.phase,host:r.host,me:i,seq:me.seq,round:r.round,
     revision:r.revision,channel:r.channel,note:r.note,until:r.until,
     people:r.people.map(p=>({id:p.id,name:p.name,ready:p.ready,away:p!==me&&now-p.last>=STALE}))};
+  if(r.game==='battle')atlas.project(r,s,i);
   if(r.game==='hilal')hilal.project(r,s,i,reveal);
   if(r.phase==='lobby')return s;
   const g=r.g;
@@ -7759,7 +8043,7 @@ function view(r,uid,now,reveal=false) {
 }
 
 
-Object.assign(exports,{apply,createRoom,view,makeCode,LIMITS,RuleError,foldHint,hintWord,HINTS,FAMILY});
+Object.assign(exports,{places,points,adj,formats,apply,createRoom,view,makeCode,LIMITS,RuleError,foldHint,hintWord,HINTS,FAMILY});
 });
 
 __def("src/rooms/session.js", function (exports, __require) {
@@ -7817,6 +8101,7 @@ const {apply,createRoom,view,makeCode,LIMITS,RuleError}=__require('src/rooms/rul
 const BAKED=Object.freeze({"url":"https://iwzdxheiodfegonhfmkr.supabase.co","key":"sb_publishable_MgtpdTIr5Nzi9-P2-bftng_IWGx8GA1"});
 const CFG='lubb:rooms:config:1', SESSION='lubb:rooms:seat:1', ROOM='lubb:rooms:active:1';
 const suites={
+ battle:['معركة العلم','٢ إلى ٤ لاعبين','ابدأ بقلعة، واكسب الأقاليم بإجاباتك. المنارة بنقطتين. يفوز صاحب أعلى مجموع بعد ٦ أدوار لكل طرف.','#e9c785'],
  hilal:['سِرّ الهلال','٢ إلى ١٠ لاعبين','٢٤ بطاقة رمضانية. نوّروا ٩ فوانيس في ٦ تلميحات، أو تسابقوا من ٤ لاعبين في فريقين لإضاءة ٧ فوانيس. كشف البطاقة السوداء يخسّر الفريق فورًا.','#eec270'],
  xo:['إكس أو','لاعبان','ثلاث علامات على خط واحد. يبدأ صاحب علامة X ثم يتبادل اللاعبان البداية في كل جولة.','#8cbefa'],
  mines:['المنجم','٢ إلى ٤ لاعبين','افتحوا ٧١ خانة آمنة معًا. أول كشف آمن، والأعلام مشتركة. لغم واحد ينهي الجولة للجميع.','#78d9c2'],
@@ -7824,6 +8109,7 @@ const suites={
  spy:['الجاسوس','٣ إلى ١٠ لاعبين','كلمة واحدة يعرفها الجميع عدا الجاسوس. اسألوا بالتتابع ثم صوّتوا سرًا. يهرب الجاسوس عند تعادل أعلى الأصوات.','#ee9f9c']
 };
 const failures={
+ formation:'راجع عدد اللاعبين وتوزيع الفريقين.',land:'اختار إقليمًا متاحًا على الخريطة.',
  role:'كل لاعب يختار دوره. لازم دليل واحد ومستكشف على الأقل في كل فريق.',taken:'حد سبقك واختار الدليل. اختار مستكشف أو استنّى يغيّر دوره.',clue:'اكتب كلمة عربية جديدة غير كلمات اللوحة والتلميحات السابقة.',team:'لازم دليل ومستكشف في كل فريق، وبحد أقصى ٥ لكل فريق.',
  invalid:'راجع البيانات وحاول مرة أخرى.',text:'اكتب اسمًا أو رسالة قصيرة تحتوي على حروف أو أرقام.',gone:'انتهت صلاحية الغرفة أو الكود غير صحيح.',changed:'تغيّرت الجولة. راجع آخر وضع قبل اللعب.',flags:'كل الأعلام مستخدمة. انزع علمًا أولًا.',
  repeat:'اتسجّلت مشاركتك قبل كده.',turn:'انتظر دورك، ثم جرّب من جديد.',wait:'في انتظار بقية اللاعبين.',member:'المقعد غير متاح. ادخل من جديد إذا كانت الغرفة مفتوحة.',full:'اكتمل عدد اللاعبين في الغرفة.',name:'الاسم موجود في الغرفة. اختر اسمًا مختلفًا.',
@@ -8209,7 +8495,7 @@ function sky(k){
 }
 function switches(current,choose){
  const st=state();
- return h('div',{class:'d-switch'},...Object.keys(groups).map(g=>btn([sky(g),h('span',{},titles[g],h('small',{},ar(complete(st,g))+' من '+ar(groups[g].length)))],()=>choose(g),
+ return h('div',{class:'d-switch'},...['morning','evening','sleep'].map(g=>btn([sky(g),h('span',{},titles[g],h('small',{},ar(complete(st,g))+' من '+ar(groups[g].length)))],()=>choose(g),
   {class:'d-period','aria-pressed':String(g===current),'aria-label':g==='all'?titles[g]:'أذكار '+titles[g]})));
 }
 function shortcut(panel,choose){
@@ -8218,7 +8504,7 @@ function shortcut(panel,choose){
 function dispose(){stop?.();stop=null}
 function render(panel,initial,ctx){
  dispose();
- let g=Object.hasOwn(groups,initial)?initial:preferred(),idx=0,st=state(),before=null;
+ let g=['morning','evening','sleep'].includes(initial)?initial:preferred(),idx=0,st=state(),before=null;
  const noStore=h('small',{class:'d-off',role:'status'}),page=h('section',{class:'d-page'});
  const counter=h('div',{class:'d-position'}),anch=h('div',{class:'d-head'}),bar=h('progress',{class:'d-meter','aria-label':'ما أتممته من القسم'});
  const list=h('select',{'aria-label':'انتقل إلى ذكر',onchange:e=>jump(+e.target.value)});
@@ -8328,6 +8614,60 @@ function read(rawBook,origin,returnTo=origin){
  let page=start(book),memory=get()[id]?.mark,scale=1,fit=false,rev=0,native=false,closed=false;
  const local=location.protocol==='file:';
  let loading=null,docPromise=null,drawing=null,sourceFile=null,fileURL='',cachedPage=null;
+ // Capture just the visible paper and curl it over the incoming page, right-bound.
+ let flip=null,painted=0;
+ function stopFlip(){
+  if(!flip)return;
+  cancelAnimationFrame(flip.raf);flip.canvas.remove();flip=null;
+ }
+ function canFlip(){return !document.hidden&&document.documentElement.dataset.motion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches}
+ function snapshot(to){
+  const leaf=pageHost.querySelector('.r-leaf canvas,img');
+  if(!leaf||!painted||to===painted||native||!canFlip())return null;
+  const b=leaf.getBoundingClientRect(),s=scroller.getBoundingClientRect();
+  const x=Math.max(0,b.left-s.left),y=Math.max(0,b.top-s.top),w=Math.min(s.right,b.right)-s.left-x,H=Math.min(s.bottom,b.bottom)-s.top-y;
+  if(w<30||H<30)return null;
+  const old=document.createElement('canvas'),d=Math.min(1.65,devicePixelRatio||1);
+  old.width=Math.round(d*w);old.height=Math.round(d*H);
+  const prev=old.getContext('2d');
+  try{prev.drawImage(leaf,d*(b.left-s.left-x),d*(b.top-s.top-y),b.width*d,b.height*d)}catch{return null}
+  return {old,x,y,w,H,forward:to>painted};
+ }
+ function curl(sheet){
+  if(!sheet||closed||!canFlip())return;
+  const {old,x,y,w,H,forward}=sheet;
+  const canvas=h('canvas',{class:'r-curl','aria-hidden':'true',style:{left:x+'px',top:y+'px',width:w+'px',height:H+'px'}});
+  canvas.width=old.width;canvas.height=old.height;
+  const c=canvas.getContext('2d'),W=canvas.width,L=canvas.height;
+  if(!c)return;
+  const run={canvas,raf:0};flip=run;content.append(canvas);
+  const t0=performance.now();
+  // A slanted crease and changing curvature expose the reverse face and cast a moving shadow.
+  function step(t){
+   if(flip!==run)return;
+   const u=Math.min(1,Math.max(0,(t-t0)/470));
+   if(!canFlip()||u>=1){stopFlip();return}
+   const p=u*u*(3-2*u),k=Math.sin(Math.PI*p),slant=k*W*.105,edge=p*W;
+   const width=Math.min(W*.38,L*.35)*k,top=edge-slant*.48,low=edge+slant*.52;
+   c.clearRect(0,0,W,L);c.save();
+   if(!forward){c.translate(W,0);c.scale(-1,1)}
+   c.save();c.beginPath();c.moveTo(top,0);c.quadraticCurveTo(edge-width*.09,L*.49,low,L);c.lineTo(W,L);c.lineTo(W,0);c.closePath();c.clip();
+   if(!forward){c.translate(W,0);c.scale(-1,1)}c.drawImage(old,0,0);c.restore();
+   c.save();c.transform(1,0,slant/L,1,top,0);
+   const wash=(x1,x2,stops)=>{const g=c.createLinearGradient(x1,0,x2,0);for(const [a,col] of stops)g.addColorStop(a,col);c.fillStyle=g;c.fillRect(x1,0,x2-x1,L)};
+   if(width>1){
+    wash(-width*.55,width*.38,[[0,'#341d0800'],[.51,'#351c0b6b'],[.69,'#65462833'],[1,'#4a270000']]);
+    c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-width*.18,L*.49,0,L);c.lineTo(width*.52,L*.94);c.quadraticCurveTo(width*1.03,L*.49,width*.68,L*.017);c.closePath();
+    c.shadowColor='#39261759';c.shadowBlur=width*.13;c.shadowOffsetX=width*.055;c.fillStyle='#ede1c4';c.fill();c.shadowColor='transparent';c.clip();
+    wash(-width*.1,width,[[0,'#ac916c'],[.12,'#d7c6a6'],[.31,'#f9f2de'],[.52,'#fffdf3'],[.72,'#ede2ca'],[1,'#bda887']]);
+    c.globalAlpha=.038;if(forward)c.scale(-1,1);
+    c.drawImage(old,forward?-width*.79:-width*.12,0,W,L);
+   }
+   c.restore();c.restore();run.raf=requestAnimationFrame(step);
+  }
+  step(t0);
+ }
+
  function stopDrawing(){
   if(drawing){try{drawing.cancel()}catch{}drawing=null}
  }
@@ -8357,7 +8697,7 @@ function read(rawBook,origin,returnTo=origin){
  const popped=()=>close(false);
  const close=(backward=true)=>{
   if(closed)return;
-  closed=true;closing=null;rev++;release();if(fileURL)URL.revokeObjectURL(fileURL);
+  closed=true;stopFlip();closing=null;rev++;release();if(fileURL)URL.revokeObjectURL(fileURL);
   window.removeEventListener('popstate',popped);dialog.close();dialog.remove();document.body.classList.remove('in-book');
   if(origin?.isConnected)origin.textContent=caption(book);
   if(returnTo?.isConnected)returnTo.focus({preventScroll:true});
@@ -8393,6 +8733,7 @@ function read(rawBook,origin,returnTo=origin){
  let quiet=false;
  const focusMode=btn(glyph('M9 4H4V9M15 4H20V9M9 20H4V15M15 20H20V15'),toggleQuiet,{class:'btn sm r-focus','aria-label':'قراءة بملء الشاشة',title:'قراءة بملء الشاشة','aria-pressed':'false'});
  function toggleQuiet(){
+  stopFlip();
   quiet=!quiet;dialog.classList.toggle('quiet',quiet);
   focusMode.setAttribute('aria-pressed',String(quiet));
   focusMode.title=quiet?'إظهار أدوات القراءة':'قراءة بملء الشاشة';focusMode.setAttribute('aria-label',focusMode.title);
@@ -8415,6 +8756,7 @@ function read(rawBook,origin,returnTo=origin){
   const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;touch=null;
   if(Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.8)go(page+(dx>0?1:-1))},{passive:true});
  function resize(step){
+  stopFlip();
   if(!step){fit=!fit;scale=1}else{fit=false;scale=Math.max(1,Math.min(3,scale+step*.25))}
   layout();if(!step)scroller.scrollTo(0,0);
  }
@@ -8439,6 +8781,7 @@ function read(rawBook,origin,returnTo=origin){
   pageHost.classList.toggle('native',native);layout();
  }
  function fallback(n){
+  pageHost.removeAttribute('aria-busy');painted=0;
   if(n!==rev||closed)return;
   release();
   const link=ext('btn sm','فتح خارجي',openGlyph());link.href=href();
@@ -8468,21 +8811,24 @@ function read(rawBook,origin,returnTo=origin){
   }).catch(()=>{});
  }
  function showPDF(){
+  pageHost.removeAttribute('aria-busy');painted=0;
   mount(pageHost,h('iframe',{class:'r-pdf',title:name+' · '+pos(book,page),src:href(),referrerpolicy:'no-referrer'}));
   saved();
  }
  async function go(to){
   if(!valid(to,pages)||closed)return;
-  const n=++rev;stopDrawing();page=to;labels();msg.hidden=true;scroller.scrollTo(0,0);
+  stopFlip();const old=snapshot(to);pageHost.removeAttribute('aria-busy');
+  const n=++rev;stopDrawing();page=to;labels();msg.hidden=true;
+  if(!old)scroller.scrollTo(0,0);
   if(native){showPDF();return}
-  if(to===1&&book.cover)mount(pageHost,h('img',{src:book.cover,alt:'غلاف '+name,draggable:'false'}));
+  if(old){pageHost.setAttribute('aria-busy','true')}else if(to===1&&book.cover)mount(pageHost,h('img',{src:book.cover,alt:'غلاف '+name,draggable:'false'}));
   else mount(pageHost,h('div',{class:'r-loading',role:'status'},icon('knowledge'),'جارٍ فتح الصفحة…'));
   const current=()=>n===rev&&!closed;
   try{
    if(local&&!sourceFile){
     // Preserve existing offline packs; a local PDF can also be selected without uploading it.
     const im=h('img',{alt:name+' · '+pos(book,to),src:'diwan/'+id+'/'+to+'.webp'});
-    try{await im.decode();if(!current())return;mount(pageHost,im);saved();return}
+    try{await im.decode();if(!current())return;mount(pageHost,im);pageHost.removeAttribute('aria-busy');painted=to;scroller.scrollTo(0,0);curl(old);saved();return}
     catch{if(!current())return;if(navigator.pdfViewerEnabled){native=true;labels();showPDF();return}fallback(n);return}
    }
    if(typeof DecompressionStream==='undefined'){native=true;labels();showPDF();return}
@@ -8499,7 +8845,7 @@ function read(rawBook,origin,returnTo=origin){
    await job.promise;if(!current())return;
    const leaf=h('div',{class:'r-leaf'},canvas);
    leaf.style.setProperty('--fit-width',(100*canvas.width/canvas.height)+'cqh');
-   drawing=null;mount(pageHost,leaf);scroller.scrollTo(0,0);saved();
+   drawing=null;mount(pageHost,leaf);pageHost.removeAttribute('aria-busy');painted=to;scroller.scrollTo(0,0);curl(old);saved();
    addContents(doc,sheet,viewport,leaf,n);
 
   }catch{if(current())fallback(n)}
@@ -8516,6 +8862,237 @@ function enter(raw){
  const b=btn(caption(raw),()=>read(raw,b),{class:'z-btn z-read'});return b
 }
 Object.assign(exports,{enter,read,dispose});
+});
+__def("src/app/views/battle.js",function(exports,__require){
+'use strict';
+const {el:h,mount}=__require('src/ui/dom.js'),{arDigits:ar}=__require('src/core/timer.js');
+const {places,points,adj,formats}=__require('src/rooms/rules.js'),{SOURCES,CATEGORIES}=__require('src/content/index.js');
+const box=(cls,...kids)=>h('div',{class:cls},...kids),strong=t=>h('strong',{},t);
+const act=(label,onclick,c='',props={})=>h('button',{class:'btn '+c,type:'button',onclick,...props},label);
+const labels={duel:'مواجهة ثنائية',trio:'ثلاثة أفراد',free:'أربعة أفراد',teams:'فريقان'};
+const sides=['الفيروز','العقيق','اللازورد','الكهرمان'];
+const colors=['#08776b','#ad422f','#325997','#885218'],pale=['#9ad2b2','#efab86','#a7c9e4','#f1cd7d'];
+const cats={history:'التاريخ',ethics:'الأخلاق',arabic:'اللغة'};
+const S=svgNode;
+const line=(d,fill='none',stroke='none',w=1)=>S('path',{d,fill,stroke,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
+const O=(x,y,r,fill,stroke='none',w=1)=>S('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':w});
+const groupAt=(x,y,z,...kids)=>S('g',{transform:'translate('+x+' '+y+') scale('+z+')'},...kids);
+function crest(kind,n=1){
+ const gold='#f7ce72',dark='#513826',c=colors[kind],ivory='#fff4c8';
+ const m=kind===0?'M0-8 7 0 0 8 -7 0Z':kind===1?'M-7-6H7V3L0 8L-7 3Z':kind===2?'M0-8 3-3 8-1 4 3 5 8 0 5 -5 8 -4 3 -8-1 -3-3Z':'M0-8 8 6H-8Z';
+ return groupAt(0,0,n,line('M-14-13Q0-9 14-13L13 3Q12 12 0 17Q-12 12-13 3Z',c,dark,1.6),line('M-12-11Q0-7 12-11L11 3Q10 10 0 15Q-10 10-11 3Z','none',gold,1.7),line(m,ivory));
+}
+function badge(k){return vector('-17 -18 34 39','at-sigil',crest(k))}
+function fort(c){
+ return S('g',{},line('M-18 7V-6H-15V-3H-12V-6H-9V-2H9V-6H12V-3H15V-6H18V7Z','#9d6635','#5e3822',1.2),
+ line('M-6 8V-13H-3V-10H0V-13H3V-10H6V8Z','#fce6a6','#664428',1.4),
+ line('M-2 8V3Q0-1 2 3V8ZM-14 0h2v4h-2ZM12 0h2v4h-2Z','#4b3a25'),
+ line('M0-13V-25','none','#533727',1.7),line('M0-25L14-22L0-17Z',c,'#4e3626',1));
+}
+function emblemMap(){
+ return vector('0 0 110 88','at-emblem',line('M4 69L13 24L41 13L68 25L96 13L105 63L74 79L40 68L9 79Z','#966137','#623c24',3),
+ line('M4 67L12 20L41 9L69 20L97 8L105 58L74 72L41 62L8 72Z','#f5dba0','#ffd587',3),
+ line('M41 9L69 20L74 72L41 62Z','#dab777'),line('M12 50L26 36L32 42L48 37L53 51L80 48L101 28L105 58L74 72L41 62L8 72Z','#60a293','#386e65',1),
+ line('M12 61C32 63 26 50 46 52S65 54 82 42','none','#ffeaa8',2),O(24,56,4,'#b34e2c','#fff2c6',2),
+ groupAt(68,42,1.56,fort('#a73423')),groupAt(37,28,.87,crest(0)));
+}
+function compass(x,y,scale){
+ return groupAt(x,y,scale,O(0,0,32,'none','#9ab8a9',1),O(0,0,27,'none','#adc0a2',1),
+ ...Array.from({length:8},(_,j)=>S('g',{transform:'rotate('+45*j+') scale('+(j%2?.64:1)+')'},line('M-6 0L0 -40L6 0Z','#efc174','#805636',1.1),line('M0-40V0H6Z','#f8ebbb'))),O(0,0,5,'#17555b','#f5d28a',2));
+}
+function dhow(x,y,k){
+ return groupAt(x,y,k,line('M-31 8Q-7 13 32 7L19 18H-17Z','#b15f38','#563920',2),line('M-18 14H22M0 7V-36','none','#ffd286',2),
+ line('M-3-34Q-7-6-29 2L-3 4ZM3-25Q23-4 25 3H4Z','#fff0c4','#945830',1.4),line('M-3-34L-4 4H-9ZM4-24L9 3H4Z','#ddaf73'),line('M0-37L17-34L0-29Z','#ce5533'),
+ line('M-32 21q11-3 16 0t18 0t20 0M-24 27q13-3 24 0','none','#a2ccc0',1.6));
+}
+const W=556,H=502;
+const xy=points.map(([x,y])=>[278+x*100+y*50,251+y*87]);
+function edgePath([x,y]){
+ // Corner offsets and the shared curved borders are functions of world coordinates.
+ const v=[[0,-58],[50,-29],[50,29],[0,58],[-50,29],[-50,-29]].map(([u,v])=>{
+   const a=x+u,b=y+v;return [a+Math.round(5*Math.sin(.22*a+.09*b)),b+Math.round(4*Math.cos(.28*b-.13*a))]});
+ return 'M'+v[0].join(' ')+v.map(([a,b],i)=>{let [u,vv]=vnext(i);let k=a+u+7*(b+vv);return ' Q'+Math.round((a+u)/2+7*Math.sin(k))+' '+Math.round((b+vv)/2+6*Math.cos(k))+' '+u+' '+vv}).join('')+'Z';
+ function vnext(i){return v[(i+1)%6]}
+}
+const paths=xy.map(edgePath);
+function grove(x,y,z){
+ return groupAt(x,y,z,...[[-6,2,.75],[6,0,.85],[0,-2,1.2]].map(([u,v,k])=>groupAt(u,v,k,line('M0-9 -5 1H-3L-6 7H6L3 1H5Z','#528166','#425f4b',.6),line('M0-7 4 1H2L5 6H0Z','#7ea66c'),line('M0 7V10','none','#946540',2))));
+}
+function hill(x,y,z){
+ return groupAt(x,y,z,line('M-14 6L-5-8L0-3L6-13L16 6Z','#ba854c','#966333',1.3),line('M6-12L6 6H15ZM-5-8V6H-12Z','#dfa660'),line('M0 -4L6-13L12-3L6-6L4-3Z','#fff6d2'));
+}
+function atlasMap(a,choose,current=-1,preview=false){
+ const set=new Set(a.options||[]),panel=box('at-ocean'+(preview?' at-preview':'')),tiles=[],land=[];
+ const paint=(id,c1,c2)=>S('linearGradient',{id,x1:'0%',y1:'0%',x2:'60%',y2:'95%'},S('stop',{offset:'0%','stop-color':c1}),S('stop',{offset:'100%','stop-color':c2}));
+ const defs=S('defs',{},paint('at-sea','#185b65','#0f3e51'),paint('at-sand','#fcebbb','#d9b775'),paint('at-plain','#fff6d7','#edd19a'),paint('at-bright','#fff5bd','#e9aa44'),
+  S('pattern',{id:'at-wave',width:46,height:26,patternUnits:'userSpaceOnUse'},line('M3 6q5-4 10 0t10 0M27 19q4-3 8 0t8 0','none','#dcecc537',1.3)));
+ const part=S('path',{d:paths.join(' ')});
+ defs.append(S('g',{id:'at-island'},part));
+ const banks=(stroke,w,dy)=>S('use',{href:'#at-island',fill:'#b88e58',stroke,'stroke-width':w,'stroke-linejoin':'round',transform:'translate(0 '+dy+')'});
+ const art=vector('0 0 '+W+' '+H,'at-canvas',defs,S('rect',{width:W,height:H,fill:'url(#at-sea)'}),S('rect',{width:W,height:H,fill:'url(#at-wave)'}),
+  banks('#3c8484',31,4),banks('#89b99f',18,6),banks('#f2d599',10,6),banks('#85542e',6,7),
+  compass(57,63,.97),dhow(494,63,.97),dhow(59,433,.78),
+  line('M493 386q-18 27 12 37t-11 48','none','#f9d185',1.6),O(494,471,5,'#f9d185'),O(493,386,4,'#f9d185'));
+ const known=a.grid,actives=set.size>0;
+ for(let i=0;i<places.length;i++){
+  const [x,y]=xy[i],c=known[i],home=a.fort.includes(i),can=set.has(i),sel=current===i;
+  const f=c>=0?pale[c]:i===9?'url(#at-bright)':(i%4===0||i%4===3)?'url(#at-plain)':'url(#at-sand)';
+  const cell=line(paths[i],f,'#9d7042',1.6);
+  if(a.capture===i){cell.classList.add('at-new-land')}
+  if(can){cell.style.cursor='pointer';cell.style.pointerEvents='auto';cell.addEventListener('click',()=>choose(i))}
+  land.push(cell);
+  if(can||sel){const focus=line(paths[i],'none',sel?'#fff1ab':'#fff8d7',sel?6:3);focus.classList.add('at-ring');tiles.push(focus)}
+  if(actives&&!can&&c<0)tiles.push(line(paths[i],'#74533326'));
+  if(home)tiles.push(groupAt(x,y-16,1.03,fort(colors[c])));
+  else if(c>=0)tiles.push(groupAt(x,y-19,.78,crest(c)));
+  else if(i===9)tiles.push(groupAt(x,y-16,.9,fort('#f9c752')));
+  else if([0,2,5,8,10,13,15,18].includes(i))tiles.push(grove(x-2,y-22,1.13));
+  else if(i%3)tiles.push(hill(x+2,y-20,1.15));
+  else tiles.push(groupAt(x,y-20,1,O(-8,0,4,'#99ab6c'),O(3,-3,6,'#799558'),O(11,3,3,'#92a977'),line('M-12 6h24','none','#977543',1.2)));
+  if(can)tiles.push(groupAt(x+29,y-20,1,O(0,0,10,'#075c54','#fff9d8',1.7),line('M-4 0H4M0-4V4','none','#fff',2)));
+ }
+ art.append(...land,...tiles);panel.append(art);
+ for(const [i,[x,y]] of xy.entries()){
+  const c=known[i],home=a.fort.includes(i),pick=set.has(i),sel=current===i;
+  const name=places[i],sub=i===9?'×٢':home?'قلعة':cats[a.fields[i]];
+  const txt=name+'، '+sub+'، '+(c<0?'محايد':sides[c])+(pick?'، متاح':'');
+  const node=h(pick?'button':'span',{class:'at-region'+(sel?' targeted':'')+(pick?' available':''),
+   style:{left:x/W*100+'%',top:y/H*100+'%'},...(pick?{onclick:()=>choose(i),type:'button','aria-label':txt,'data-key':'land'+i}:{title:txt})},
+   strong(name),h('small',{},c>=0?sides[c]:sub));
+  panel.append(node);
+ }
+ return panel;
+}
+function demo(){
+ const grid=places.map(()=>-1);[0,1,3,4].forEach(j=>grid[j]=0);[11,14,15,18].forEach(j=>grid[j]=1);
+ return atlasMap({grid,fort:[0,18],fields:places.map((_,i)=>['arabic','ethics','history'][i%3])},null,-1,true);
+}
+function choices(value,changed){
+ return box('at-formats',...Object.keys(formats).map(k=>act([strong(labels[k]),h('small',{},k==='teams'?'٢ ضد ٢':k==='duel'?'١ ضد ١':k==='trio'?'١ ضد ١ ضد ١':'كل لاعب لنفسه')],()=>changed(k),'at-mode',{'data-key':'format-'+k,'aria-pressed':String(k===value)})));
+}
+function how(ctx){
+ ctx.modal('دليل معركة العلم',box('mp-stack at-rules',h('p',{},'ابدأ بقلعة على الساحل بعيدة عن قلاع خصومك. القلاع آمنة طول الجولة.'),
+  h('p',{},'في دورك، اختار إقليمًا ملاصقًا لأرضك. تقدر تضمّ أرضًا محايدة أو تسترد إقليمًا من خصمك. المجال مكتوب على الخريطة ويظهر قبل التأكيد.'),
+  h('p',{},'اختار إجابتك ثم ثبّتها. الإجابة الصحيحة تكسبك الإقليم، والغلط يسيبه لمالكه. دورك بينتهي بعد الإجابة.'),
+  h('p',{},'لكل طرف ٦ أدوار. كل إقليم بنقطة، والمنارة بنقطتين. عند التعادل نرجّح عدد الإجابات الصحيحة ثم نعلن التعادل.'),
+  h('p',{},'في فريق من اتنين، اتشاوروا برسائل خاصة. القائد يثبّت الإجابة، والقيادة بينكم بالتبادل.'),act('فهمت',ctx.closeModal,'primary')));
+}
+function render(ctx,root){
+ let mode='duel';
+ const details=box('at-modes'),study=box('at-study');
+ const play=act('أنشئ غرفة بكود',()=>{location.hash='#/online?game=battle&format='+mode+'&new=1'},'primary');
+ const join=act('انضم بكود',()=>{location.hash='#/online?game=battle&join=1&new=1'},'');
+ function draw(){mount(details,choices(mode,k=>{mode=k;draw();details.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}))}
+ draw();
+ const topics=box('at-topics');let active='';
+ const lesson=box('at-lesson');
+ function open(k){
+  active=active===k?'':k;mount(lesson);for(const el of topics.children)el.setAttribute('aria-pressed',String(el.dataset.topic===active));
+  if(active){__require('src/app/views/knowledge.js').drawQuizBank(lesson,active);lesson.querySelector('h2').focus({preventScroll:true});lesson.scrollIntoView({block:'start'})}
+ }
+ for(const k of Object.keys(cats))topics.append(act(CATEGORIES[k].ar,()=>open(k),'sm',{'data-topic':k,'aria-pressed':'false'}));
+ mount(study,box('at-study-top',box('',h('h2',{},'تدريب فردي'),h('p',{},'اختار مجالًا وراجع الإجابة ومصدرها.')),topics),lesson);
+ mount(root,box('at-page',box('at-title-area',box('at-landscape',demo()),box('at-intro',box('at-kicker','تحدّي المعرفة · ٢ إلى ٤ لاعبين'),h('h1',{},'معركة العلم'),
+ h('p',{},'ابدأ بقلعة، ومدّ حدودك بإجاباتك. مين يقدر يسيطر على المنارة؟'),details,box('at-actions',play,join),act('طريقة اللعب',()=>how(ctx),'sm ghost at-rules-btn'))),study));
+ const sub=new URLSearchParams(location.hash.split('?')[1]||'').get('subject');if(Object.hasOwn(cats,sub))open(sub);
+}
+function waiting(s){
+ const a=s.atlas,d=a.limit-s.people.length;
+ if(d)return 'باقي '+(d===1?'لاعب واحد':d===2?'لاعبان':'٣ لاعبين')+' عشان تبدأوا.';
+ return '';
+}
+function teamName(s,k){return s.atlas.format==='teams'?'فريق '+sides[k]:s.people[k]?.name||sides[k]}
+function lobby(s,send,ctx){
+ const a=s.atlas,team=a.format==='teams',mine=a.sides[s.me],id=s.people[s.me].id;
+ return box('at-lobby',strong(labels[a.format]+' · '+ar(s.people.length)+' من '+ar(a.limit)),
+  team?box('at-camps',...[0,1].map(k=>box('at-camp',box('at-campname',badge(k),strong(sides[k])),
+   ...s.people.map((p,i)=>a.sides[i]!==k?null:box('at-player',p.name+(i===s.me?' · أنت':''),k!==mine&&a.sides.filter(x=>x===k).length===2?
+   act(a.proposal?.from===p.id&&a.proposal?.to===id?'اقبل التبديل':a.proposal?.from===id&&a.proposal?.to===p.id?'طلبت تبديل':'بدّل معاه',()=>send('move',{mode:'camp',swap:p.id,line:a.line}),'sm',{disabled:a.proposal?.from===id&&a.proposal?.to===p.id}):null)),
+   mine!==k&&a.sides.filter(x=>x===k).length<2?act('انضم للفريق',()=>send('move',{mode:'camp',line:a.line}),'sm'):null))):null,
+  h('p',{},'٦ أدوار لكل طرف. اجمع أكبر عدد من النقاط بالسيطرة على الأقاليم. المنارة بنقطتين.'),act('طريقة اللعب',()=>how(ctx),'ghost sm'));
+}
+function result(s){
+ const a=s.atlas,w=s.result.winners;
+ if(w.length>1)return 'تعادل بين '+w.map(c=>teamName(s,c)).join(' و');
+ return (w.includes(a.sides[s.me])?(a.format==='teams'?'فاز فريقك':'فزت بالمعركة'):'فاز '+teamName(s,w[0]))+' · '+ar(a.scores[w[0]])+' نقطة';
+}
+function desk(ctx,send){
+ let sig='',text='',selected=-1,guess=-1,reviewOpen=false,oldStep='',prevGame='',lastTurn='';
+ const reset=()=>{sig='';text='';selected=-1;guess=-1;reviewOpen=false;oldStep='';lastTurn='';prevGame=''};
+ function table(s){
+  const a=s.atlas,me=s.me,done=s.phase==='done',team=a.format==='teams',side=a.sides[me],our=a.side===side,lead=s.turn===me,base=a.stage==='base',quiz=a.stage==='quiz';
+  const person=s.people[s.turn]?.name,cur=s.code+'-'+s.round+'-'+me;
+  if(cur!==prevGame){reset();prevGame=cur}
+  const key=cur+'/'+a.step;
+  if(sig!==key){selected=-1;guess=-1;text='';sig=key;reviewOpen=false}
+  const move=(mode,at,more={})=>{if(sig===key)send('move',{mode,step:a.step,at,...more})};
+  const scores=box('at-scores',...a.scores.map((val,k)=>box('at-score'+(k===a.side&&!done?' current':''),
+    badge(k),box('at-person',strong(teamName(s,k)+(side===k?(team?' · فريقك':' · أنت'):'')),h('small',{},team?s.people.filter((_,i)=>a.sides[i]===k).map(p=>p.name).join(' و'):ar(a.correct[k])+' صحيحة')),h('b',{},ar(val)))));
+  const phase=box('at-topline',strong(done?'نهاية المعركة':base?'تأسيس القلاع':'الدور '+ar(1+Math.floor(a.turnNo/a.scores.length))+' من ٦'),act('القواعد',()=>how(ctx),'sm ghost'));
+  const banner=box('at-command',badge(done?s.result.winners[0]:a.side),box('',strong(done?'الخريطة الأخيرة':lead?'دورك يا '+person:team&&our?'دور فريقك · '+person+' يقود':'الدور مع '+person),
+    h('span',{},done?'كل إقليم بنقطة والمنارة بنقطتين.':base?(lead?'اختار موقع قلعتك من السواحل المعلّمة.':'بيختار مكان القلعة على الساحل.'):quiz?'السؤال على '+places[a.target]+' · '+cats[a.quiz.field]:lead?'اختار إقليمًا ملاصقًا عليه علامة +.':'بيختار الإقليم التالي.')));
+  const last=a.log.at(-1);
+  let capture=last?.hit&&!quiz&&oldStep!==key?last.at:-1;
+  const panel=box('at-orders'),chart=box('at-chart'),confirm=box('at-confirm');
+  function paint(){
+   const target=quiz?a.target:selected;
+   const map=atlasMap({...a,capture,options:lead?a.options:[]},j=>{
+    selected=j;paint();const b=confirm.querySelector('button');if(!b)return;b.focus({preventScroll:true});
+    const bounds=b.getBoundingClientRect();
+    if(bounds.bottom>innerHeight-12||bounds.top<70)confirm.scrollIntoView({block:'center'});
+   },target);
+   capture=-1;
+   mount(chart,map,box('at-legend',h('span',{},'قلعة محمية'),h('span',{},'المنارة ×٢'),h('span',{},'+ متاح')));
+   if(selected>=0&&!quiz){
+    const k=selected,enemy=a.grid[k],info=base?'قلعة '+places[k]:(enemy>=0?'ضمّ ':'استكشاف ')+places[k];
+    mount(confirm,strong(info),h('span',{},base?'القلعة آمنة طول الجولة':cats[a.fields[k]]+' · '+(k===9?'نقطتان':'نقطة')+(enemy>=0?' · '+teamName(s,enemy):'')),
+     act(base?'ثبّت القلعة':'افتح السؤال',()=>move('land',k),'primary',{'data-key':'confirm-land'}));
+   }
+  }
+  paint();
+  const chat=box('at-chat');
+  if(our&&team&&!done){
+   const field=h('input',{type:'text',dir:'auto',name:'advice',value:text,autocomplete:'off',maxlength:96,placeholder:'رسالة لزميلك فقط','aria-label':'رسالة لزميلك فقط',oninput:e=>{text=e.target.value}});
+   const post=()=>{if(!text.trim()||chat.closest('[aria-busy=true]'))return;const msg=text.trim();text='';field.value='';move('note',undefined,{text:msg})};
+   mount(chat,strong('تشاور الفريق · خاص'),box('at-notes',...a.notes.map(m=>h('p',{},h('b',{},s.people[m.i].name+' · '),h('bdi',{dir:'auto'},m.text)))),
+   h('form',{onsubmit:e=>{e.preventDefault();post()}},field,h('button',{class:'btn sm',type:'submit'},'إرسال')));
+  }
+  function question(){
+   const q=a.quiz,privatePick=team&&our&&!lead;
+   const opts=box('at-opts'),action=act(privatePick?'اقترح على زميلك':'ثبّت الإجابة',()=>{if(guess>=0&&our)move(privatePick?'suggest':'answer',guess)},'primary at-lock',{'data-key':'lock'});
+   const refresh=()=>{[...opts.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===guess)));action.disabled=guess<0||(privatePick&&guess===a.pick)};
+   q.options.forEach((o,i)=>opts.append(act([h('b',{},'أبجد'[i]),h('span',{},o)],()=>{guess=i;refresh()},'at-opt',{'data-key':'opt'+i})));refresh();
+   return box('at-quiz',h('h3',{},q.prompt),opts,our&&team&&a.pick!=null?box('at-tip',(lead?'زميلك بيرجّح «':'اقترحت «')+q.options[a.pick]+'»'):null,
+    our?action:h('p',{},'جرّب الإجابة لنفسك. اختيارك هنا للتدريب فقط.'));
+  }
+  function detail(row){
+   const ref=SOURCES[row.ref];
+   return box('at-review',strong(s.people[row.i].name+(row.hit?' ضمّ ':' لم يضمّ ')+places[row.at]),h('p',{},row.prompt),
+    !row.hit?h('p',{},'الإجابة المختارة · '+row.options[row.choice]):null,
+    h('b',{},'الصواب · '+row.options[row.answer]),h('p',{},row.why),
+    ref?h('a',{href:ref.url,rel:'noreferrer noopener',target:'_blank'},ref.author+' · '+ref.title):null);
+  }
+  const record=last?h('details',{class:'at-record',open:reviewOpen,ontoggle:e=>{if(e.target.isConnected)reviewOpen=e.target.open}},
+    h('summary',{},'راجع الإجابات · '+ar(a.log.length)),...a.log.slice().reverse().map(detail)):null;
+  const change=last?box('at-last',badge(last.side),h('span',{},strong(s.people[last.i].name+(last.hit?' ضمّ '+places[last.at]:' لم يضمّ '+places[last.at])),h('small',{},'الصواب · '+last.options[last.answer]))):null;
+  const brief=done?box('at-review',strong('حصيلة الجولة'),...a.scores.map((n,i)=>h('p',{},teamName(s,i)+' · '+ar(n)+' نقطة من '+ar(a.grid.filter(c=>c===i).length)+' أقاليم · '+ar(a.correct[i])+' إجابات صحيحة')),
+    h('small',{},'في تساوي النقاط، يُرجَّح عدد الإجابات الصحيحة.')):null;
+  mount(panel,banner,confirm,quiz?question():null,brief,chat,change,record);
+  const bottom=box('at-tactic',chart);
+  const stage=box('at-stage'+(quiz?' is-quiz':''),phase,scores,box('at-layout',bottom,panel));
+  if(oldStep!==key&&(lead||team&&our&&quiz)&&!done){
+   const say=quiz?(lead?'جاوب على سؤال ':'اقترح إجابة لسؤال ')+places[a.target]:base?'اختار مكان القلعة':'دورك في اختيار إقليم';
+   ctx.announce(say);
+   if(oldStep&&lastTurn!==key&&(matchMedia('(max-width:760px)').matches||scrollY>170))requestAnimationFrame(()=>{if(stage.isConnected)stage.scrollIntoView({block:'start'})});
+   lastTurn=key;
+  }
+  oldStep=key;
+  return stage;
+ }
+ return {table,reset};
+}
+Object.assign(exports,{render,teardown(){},demo,emblemMap,waiting,lobby,desk,result,choices,formats,labels,sides,how});
+
 });
 __require("src/main.js");
 })();
